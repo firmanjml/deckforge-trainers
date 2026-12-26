@@ -1,5 +1,6 @@
 [ENABLE]
-aobscanmodule(hl_combat_damage_site,HogwartsLegacy.exe,F3 0F 10 B7 D8 02 00 00 ?? 89 ?? ?? 74)
+aobscanmodule(hl_combat_damage_context,HogwartsLegacy.exe,48 8D ?? ?? ?? ?? ?? F3 0F 10 B7 D8 02 00 00)
+aobscanregion(hl_combat_damage_site,hl_combat_damage_context+0x7,hl_combat_damage_context+0xE,F3 0F 10 B7 D8 02 00 00)
 assert(hl_combat_damage_site,F3 0F 10 B7 D8 02 00 00)
 alloc(hl_combat_damage_mem,1024,hl_combat_damage_site)
 label(hl_combat_damage_return)

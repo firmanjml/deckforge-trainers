@@ -8,7 +8,7 @@
   "trainer": {
     "id": "hogwarts_legacy_port",
     "name": "Hogwarts Legacy",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "author": "DeckForge"
   },
   "scripts": {
@@ -166,8 +166,8 @@
         "resolver": {
           "type": "signature",
           "module": "HogwartsLegacy.exe",
-          "pattern": "48 8B ?? 41 B9 FF FF FF FF ?? 88 ?? 24",
-          "offset": 3
+          "pattern": "48 8B ?? ?? 41 B9 FF FF FF FF ?? 8B ?? ?? 88 ?? 24 ?? ?? 88 ?? 24",
+          "offset": 4
         },
         "expected": "41 B9 FF FF FF FF",
         "enabled": "41 B9 00 00 00 00"
