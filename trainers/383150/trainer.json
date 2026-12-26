@@ -1,0 +1,342 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 383150,
+    "name": "Dead Island Definitive Edition",
+    "process": "DeadIslandGame.exe"
+  },
+  "trainer": {
+    "id": "dead_island_definitive_edition_port",
+    "name": "Dead Island Definitive Edition",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "position",
+        "file": "scripts/common/position.asm"
+      },
+      {
+        "id": "movement",
+        "file": "scripts/common/movement.asm"
+      },
+      {
+        "id": "money",
+        "file": "scripts/common/money.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_infinite_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_rage",
+      "name": "Infinite Rage",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_rage.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "infinite_items",
+      "name": "Infinite Items",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_items.asm"
+      }
+    },
+    {
+      "id": "infinite_weapon_durability",
+      "name": "Infinite Weapon Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_weapon_durability.asm"
+      }
+    },
+    {
+      "id": "infinite_flashlight",
+      "name": "Infinite Flashlight Battery",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_flashlight.asm"
+      }
+    },
+    {
+      "id": "freeze_enemies",
+      "name": "Enemies Can't Move",
+      "control": "toggle",
+      "requires": [
+        "position",
+        "movement"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_freeze_enemies.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/one_hit_kill.asm"
+      }
+    },
+    {
+      "id": "save_position",
+      "name": "Save Position",
+      "control": "action",
+      "requires": [
+        "position"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_save_position.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport To Saved Position",
+      "control": "action",
+      "requires": [
+        "position"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "undo_teleport",
+      "name": "Undo Teleport",
+      "control": "action",
+      "requires": [
+        "position"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_undo_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_money",
+      "name": "Infinite Money",
+      "control": "toggle",
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_infinite_money.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp",
+      "control": "toggle",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_infinite_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_skill_points",
+      "name": "Infinite Skill Points",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_skill_points.asm"
+      }
+    },
+    {
+      "id": "player_speed",
+      "name": "Player Speed Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "position",
+        "movement"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_player_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_jump.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_recoil.asm"
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di_exp_multiplier.lua"
+        }
+      }
+    }
+  ]
+}
