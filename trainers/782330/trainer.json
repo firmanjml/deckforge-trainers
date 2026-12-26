@@ -1,0 +1,274 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 782330,
+    "name": "DOOM Eternal",
+    "process": "DOOMEternalx64vk.exe"
+  },
+  "trainer": {
+    "id": "doom_eternal_port",
+    "name": "DOOM Eternal",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "enemy_health",
+        "file": "scripts/common/enemy_health.asm"
+      },
+      {
+        "id": "points",
+        "file": "scripts/common/points.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_shield",
+      "name": "Infinite Shield",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_infinite_shield.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_rune_energy",
+      "name": "Infinite Rune Energy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_rune_energy.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "grenades_no_cooldown",
+      "name": "Grenades No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/grenades_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "rapid_fire",
+      "name": "Rapid Fire",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/rapid_fire.asm"
+      }
+    },
+    {
+      "id": "infinite_jumps",
+      "name": "Infinite Jumps",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DOOMEternalx64vk.exe",
+          "pattern": "89 83 ?? ?? 00 00 B0 01 C6 ?? ?? ?? 00 00 00 48 81 C4 ?? ?? 00 00 ?? C3"
+        },
+        "expected": "89 83",
+        "enabled": "EB 04"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "enemy_health"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_one_hit_kill.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_dash",
+      "name": "Infinite Dash",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_dash.asm"
+      }
+    },
+    {
+      "id": "infinite_blood_punch",
+      "name": "Infinite Blood Punch",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_blood_punch.asm"
+      }
+    },
+    {
+      "id": "infinite_radiation_protection",
+      "name": "Infinite Radiation Protection",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DOOMEternalx64vk.exe",
+          "pattern": "74 ?? F3 0F 10 4F 0C 48 8B ?? F3 0F 59 ?? 5C 01 00 00 E8 ?? ?? ?? ?? F3 0F 10 ?? 08"
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "infinite_crucible_energy",
+      "name": "Infinite Crucible Energy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_crucible_energy.asm"
+      }
+    },
+    {
+      "id": "infinite_hammer_energy",
+      "name": "Infinite Sentinel Hammer Energy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_hammer_energy.asm"
+      }
+    },
+    {
+      "id": "infinite_extra_lives",
+      "name": "Infinite Extra Lives",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_extra_lives.asm"
+      }
+    },
+    {
+      "id": "edit_weapon_points",
+      "name": "Edit Weapon Points (-1 off)",
+      "control": "number",
+      "min": -1,
+      "max": 9999,
+      "requires": [
+        "points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_weapon_points.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_mastery_tokens",
+      "name": "Edit Mastery Tokens (-1 off)",
+      "control": "number",
+      "min": -1,
+      "max": 9999,
+      "requires": [
+        "points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_mastery_tokens.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_praetor_points",
+      "name": "Edit Praetor Suit Points (-1 off)",
+      "control": "number",
+      "min": -1,
+      "max": 9999,
+      "requires": [
+        "points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_praetor_points.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_sentinel_batteries",
+      "name": "Edit Sentinel Batteries (-1 off)",
+      "control": "number",
+      "min": -1,
+      "max": 9999,
+      "requires": [
+        "points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/doom_sentinel_batteries.lua"
+        }
+      }
+    }
+  ]
+}
