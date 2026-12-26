@@ -1,0 +1,683 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 2369390,
+    "name": "Far Cry 6",
+    "process": "FarCry6.exe"
+  },
+  "trainer": {
+    "id": "far_cry_6_port",
+    "name": "Far Cry 6",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "health",
+        "file": "scripts/common/health.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "reload_runtime",
+        "file": "scripts/common/reload_runtime.asm"
+      },
+      {
+        "id": "player_speed_runtime",
+        "file": "scripts/common/player_speed_runtime.asm"
+      },
+      {
+        "id": "jump_runtime",
+        "file": "scripts/common/jump_runtime.asm"
+      },
+      {
+        "id": "teleport_runtime",
+        "file": "scripts/common/teleport_runtime.asm"
+      },
+      {
+        "id": "waypoint",
+        "file": "scripts/common/waypoint.asm"
+      },
+      {
+        "id": "vehicle",
+        "file": "scripts/common/vehicle.asm"
+      },
+      {
+        "id": "vehicle_health_runtime",
+        "file": "scripts/common/vehicle_health_runtime.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      },
+      {
+        "id": "pickup",
+        "file": "scripts/common/pickup.asm"
+      },
+      {
+        "id": "ammo_reserve",
+        "file": "scripts/common/ammo_reserve.asm"
+      },
+      {
+        "id": "building_upgrade_check",
+        "file": "scripts/common/building_upgrade_check.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "health"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_stamina.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "84 C0 74 ?? 8B ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B ?? EB"
+        },
+        "expected": "84 C0",
+        "enabled": "30 C0"
+      },
+      "requires": [
+        "ammo_reserve"
+      ]
+    },
+    {
+      "id": "infinite_grenades",
+      "name": "Infinite Grenades / Throwables",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "84 C0 74 ?? 80 ?? ?? ?? 00 00 00 75 ?? 48 8B ?? ?? BA 01 00 00 00"
+        },
+        "expected": "84 C0",
+        "enabled": "30 C0"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "requires": [
+        "reload_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_no_reload.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "0F 84 ?? ?? 00 00 80 ?? ?? ?? 00 00 00 75 ?? 48 8B ?? ?? ?? 00 00 83 ?? ?? ?? 00 00 03"
+        },
+        "expected": "0F 84",
+        "enabled": "90 E9"
+      }
+    },
+    {
+      "id": "suppressor_no_overheat",
+      "name": "Suppressor No Overheat",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "0F 28 F1 48 ?? ?? 0F 54 ?? ?? ?? ?? ?? 0F 2F"
+        },
+        "expected": "0F 28 F1",
+        "enabled": "0F 57 F6"
+      }
+    },
+    {
+      "id": "supremo_no_cooldown",
+      "name": "Supremo No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/supremo_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_one_hit_kill.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "F3 0F 59 7F 2C F3 0F 58 7F 10 ?? 0F 2F ?? F3 0F 11 ?? 10"
+        },
+        "expected": "F3 0F 59 7F 2C F3 0F 58 7F 10",
+        "enabled": "0F 57 FF 0F 1F 80 00 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_oxygen",
+      "name": "Infinite Oxygen",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_oxygen.asm"
+      }
+    },
+    {
+      "id": "infinite_breath",
+      "name": "Infinite Breath (Sniping)",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "F3 44 0F 11 ?? ?? ?? 00 00 ?? 8B ?? ?? ?? 00 00 48 85 ?? 48 8D ?? 20"
+        },
+        "expected": "F3 44",
+        "enabled": "EB 07"
+      }
+    },
+    {
+      "id": "machine_gun_no_overheat",
+      "name": "Machine Gun No Overheat",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "84 C0 0F 85 ?? ?? 00 00 48 8D ?? ?? ?? 00 00 ?? ?? ?? E8 ?? ?? ?? ?? 80 ?? 24 ?? 00 0F 84 ?? ?? 00 00"
+        },
+        "expected": "84 C0",
+        "enabled": "0C 01"
+      }
+    },
+    {
+      "id": "infinite_syringes",
+      "name": "Infinite Healing Syringes",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "BA 01 00 00 00 ?? 8D ?? 0F E8 ?? ?? ?? ?? ?? 8B ?? ?? ?? 8B ?? FF 50"
+        },
+        "expected": "BA 01 00 00 00",
+        "enabled": "BA 00 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_auto_turrets",
+      "name": "Infinite Auto Turrets",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "84 C0 74 ?? 48 83 ?? ?? ?? 00 00 00 74 ?? 48 8B ?? ?? ?? 00 00 ?? 8B ?? 04 48 8B ?? ?? 8B"
+        },
+        "expected": "84 C0",
+        "enabled": "30 C0"
+      }
+    },
+    {
+      "id": "fishing_line_wont_break",
+      "name": "Fishing Line Won't Break",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/fishing_line_wont_break.asm"
+      }
+    },
+    {
+      "id": "set_player_speed",
+      "name": "Player Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_player_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_jump_height",
+      "name": "Jump Height (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "jump_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_jump_height.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport To Waypoint",
+      "control": "action",
+      "requires": [
+        "teleport_runtime",
+        "waypoint"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_vehicle_health",
+      "name": "Infinite Vehicle Health",
+      "control": "toggle",
+      "requires": [
+        "vehicle",
+        "vehicle_health_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_vehicle_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_vehicles",
+      "name": "One Hit Destroy Vehicles",
+      "control": "toggle",
+      "requires": [
+        "vehicle",
+        "vehicle_health_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_one_hit_vehicles.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "ignore_crafting_requirements",
+      "name": "Ignore Crafting Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "39 43 18 77 ?? 48 8B ?? 08 48 83 ?? 20"
+        },
+        "expected": "39 43 18",
+        "enabled": "48 39 DB"
+      }
+    },
+    {
+      "id": "ignore_building_requirements",
+      "name": "Ignore Building Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "FC_m64d3d12.dll",
+          "pattern": "3B 47 08 72 ?? ?? 83 ?? 20 ?? 83 ?? 20 ?? ?? ?? 75 ?? ?? 01"
+        },
+        "expected": "3B 47 08",
+        "enabled": "48 39 E4"
+      },
+      "requires": [
+        "building_upgrade_check"
+      ]
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp",
+      "control": "toggle",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_money",
+      "name": "Infinite Money (Next Pickup)",
+      "control": "action",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_money.lua"
+        }
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_uranium",
+      "name": "Infinite Depleted Uranium (Next Pickup)",
+      "control": "action",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_uranium.lua"
+        }
+      }
+    },
+    {
+      "id": "uranium_multiplier",
+      "name": "Depleted Uranium Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_uranium_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_materials",
+      "name": "Infinite Materials",
+      "control": "toggle",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_materials.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_camp_resources",
+      "name": "Infinite Camp Resources",
+      "control": "toggle",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_camp_resources.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "pickup_multiplier",
+      "name": "Pick Up Items Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_pickup_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_cash_dlc1",
+      "name": "Infinite Cash (DLC 1)",
+      "control": "toggle",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_cash_dlc1.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_respect_dlc2",
+      "name": "Infinite Respect (DLC 2)",
+      "control": "toggle",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_respect_dlc2.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_penance_dlc3",
+      "name": "Infinite Penance (DLC 3)",
+      "control": "toggle",
+      "requires": [
+        "pickup"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fc6_infinite_penance_dlc3.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    }
+  ]
+}
