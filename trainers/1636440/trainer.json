@@ -1,0 +1,375 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1636440,
+    "name": "SILENT HILL: Townfall",
+    "process": "Townfall-Win64-Shipping.exe"
+  },
+  "trainer": {
+    "id": "silent_hill_townfall_port",
+    "name": "SILENT HILL: Townfall",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "setup": [
+      "scripts/common/detour.lua",
+      "scripts/common/unreal.lua",
+      "scripts/common/townfall.lua"
+    ],
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "location",
+        "file": "scripts/common/location.asm"
+      },
+      {
+        "id": "move_speed",
+        "file": "scripts/common/move_speed.asm"
+      },
+      {
+        "id": "items",
+        "file": "scripts/common/items.asm"
+      },
+      {
+        "id": "ammo_counts",
+        "file": "scripts/common/ammo_counts.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "flashlight",
+        "file": "scripts/common/flashlight.asm"
+      },
+      {
+        "id": "fov",
+        "file": "scripts/common/fov.asm"
+      },
+      {
+        "id": "interactables",
+        "file": "scripts/common/interactables.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 9999.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return townfall.health()"
+        }
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "requires": [
+        "items",
+        "ammo_counts"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_infinite_ammo.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "infinite_consumables",
+      "name": "Infinite Consumables",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Townfall-Win64-Shipping.exe",
+          "pattern": "45 8B C4 ?? ?? ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? ?? 8B ?? ?? 8B ?? E8 ?? ?? ?? ?? ?? 8B ?? ?? ?? 8D"
+        },
+        "expected": "45 8B C4",
+        "enabled": "45 31 C0"
+      }
+    },
+    {
+      "id": "infinite_weapon_durability",
+      "name": "Infinite Weapon Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_weapon_durability.asm"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Townfall-Win64-Shipping.exe",
+          "pattern": "75 0D ?? 8B ?? E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? ?? 8B ?? ?? ?? 00 00 ?? 85 ?? 75 ?? ?? 8B ?? E8"
+        },
+        "expected": "75 0D",
+        "enabled": "66 90"
+      }
+    },
+    {
+      "id": "highlight_interactables",
+      "name": "Highlight Interactable Objects",
+      "control": "toggle",
+      "requires": [
+        "interactables"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_highlight_interactables.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_defense_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "flashlight_brightness",
+      "name": "Flashlight Brightness (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "flashlight"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_flashlight_brightness.lua"
+        }
+      }
+    },
+    {
+      "id": "move_speed",
+      "name": "Move Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player",
+        "move_speed"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_move_speed_factor.lua"
+        }
+      }
+    },
+    {
+      "id": "player_speed",
+      "name": "Player Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_player_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "ai_speed",
+      "name": "AI Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_ai_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "fov",
+      "name": "Field of View (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 170,
+      "requires": [
+        "fov"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_fov_degrees.lua"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "player",
+        "location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport to Saved Location",
+      "control": "action",
+      "requires": [
+        "player",
+        "location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "undo_teleport",
+      "name": "Undo Teleport",
+      "control": "action",
+      "requires": [
+        "player",
+        "location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sht_undo_teleport.lua"
+        }
+      }
+    }
+  ]
+}
