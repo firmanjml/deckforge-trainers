@@ -1,0 +1,358 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 3768760,
+    "name": "007 First Light",
+    "process": "007FirstLight.exe"
+  },
+  "trainer": {
+    "id": "007_first_light_port",
+    "name": "007 First Light",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "damage_alternate",
+        "file": "scripts/common/damage_alternate.asm"
+      },
+      {
+        "id": "qlens",
+        "file": "scripts/common/qlens.asm"
+      },
+      {
+        "id": "qlens_alternate",
+        "file": "scripts/common/qlens_alternate.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_instinct",
+      "name": "Infinite Instinct",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_instinct.asm"
+      }
+    },
+    {
+      "id": "infinite_instinct_alternate",
+      "name": "Infinite Instinct (Alternate Game Build)",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_instinct_alternate.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "007FirstLight.exe",
+          "pattern": "8B ?? 8D 48 FF 85 ?? 75 ?? 85 ?? 74 ?? 89"
+        },
+        "offset": 2,
+        "expected": "8D 48 FF",
+        "enabled": "8B C8 90"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_super_accuracy.lua"
+        },
+        "expected": "0F 84",
+        "enabled": "90 E9"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_no_recoil.lua"
+        },
+        "expected": "0F 83",
+        "enabled": "90 E9"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "007FirstLight.exe",
+          "pattern": "C4 ?? ?? 5D ?? C4 C1 7A 11 44 24 04 ?? 89 ?? 24 08"
+        },
+        "offset": 5,
+        "expected": "C4 C1 7A 11 44 24 04",
+        "enabled": "0F 1F 80 00 00 00 00"
+      }
+    },
+    {
+      "id": "stealth_mode_alternate",
+      "name": "Stealth Mode (Alternate Game Build)",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "007FirstLight.exe",
+          "pattern": "F3 41 0F 11 75 04 ?? 89 ?? 08 E9 ?? ?? 00 00"
+        },
+        "expected": "F3 41 0F 11 75 04",
+        "enabled": "66 0F 1F 44 00 00"
+      }
+    },
+    {
+      "id": "qlens_battery",
+      "name": "Q-Lens: Infinite Electricity",
+      "control": "toggle",
+      "requires": [
+        "qlens"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_qlens_battery.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "qlens_chemical",
+      "name": "Q-Lens: Infinite Chemical",
+      "control": "toggle",
+      "requires": [
+        "qlens"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_qlens_chemical.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "qlens_alternate_battery",
+      "name": "Q-Lens: Infinite Electricity (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "qlens_alternate"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_qlens_alternate_battery.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "qlens_alternate_chemical",
+      "name": "Q-Lens: Infinite Chemical (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "qlens_alternate"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_qlens_alternate_chemical.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_kill",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_damage_kill.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "damage_defense",
+      "name": "Defense Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_damage_defense.lua"
+        }
+      }
+    },
+    {
+      "id": "damage_alternate_kill",
+      "name": "One Hit Kills (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_damage_alternate_kill.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_alternate_multiplier",
+      "name": "Damage Multiplier (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_damage_alternate_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "damage_alternate_defense",
+      "name": "Defense Multiplier (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/fl_damage_alternate_defense.lua"
+        }
+      }
+    }
+  ]
+}
