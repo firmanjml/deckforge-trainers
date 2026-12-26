@@ -1,0 +1,642 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 3280350,
+    "name": "DEATH STRANDING 2: ON THE BEACH",
+    "process": "DS2.exe"
+  },
+  "trainer": {
+    "id": "death_stranding_2_port",
+    "name": "DEATH STRANDING 2: ON THE BEACH",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "life",
+        "file": "scripts/common/life.asm"
+      },
+      {
+        "id": "weapon",
+        "file": "scripts/common/weapon.asm"
+      },
+      {
+        "id": "cargo",
+        "file": "scripts/common/cargo.asm"
+      },
+      {
+        "id": "daytime",
+        "file": "scripts/common/daytime.asm"
+      },
+      {
+        "id": "carry_limit",
+        "file": "scripts/common/carry_limit.asm"
+      },
+      {
+        "id": "materials",
+        "file": "scripts/common/materials.asm"
+      },
+      {
+        "id": "vehicle",
+        "file": "scripts/common/vehicle.asm"
+      },
+      {
+        "id": "location",
+        "file": "scripts/common/location.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "life"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_god_mode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "life"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_consciousness",
+      "name": "Infinite Consciousness",
+      "control": "toggle",
+      "requires": [
+        "life"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_infinite_consciousness.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "life"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_infinite_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_endurance",
+      "name": "Infinite Endurance",
+      "control": "toggle",
+      "requires": [
+        "life"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_infinite_endurance.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_fatigue",
+      "name": "No Fatigue",
+      "control": "toggle",
+      "requires": [
+        "life"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_no_fatigue.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "requires": [
+        "weapon"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_infinite_ammo.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload / Infinite Tools & Throwables",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_reduce_ammo.lua"
+        },
+        "expected": "8D 41 FF",
+        "enabled": "8B C1 90"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "requires": [
+        "weapon"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_no_recoil.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "rapid_fire",
+      "name": "Rapid Fire",
+      "control": "toggle",
+      "requires": [
+        "weapon"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_rapid_fire.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DS2.exe",
+          "pattern": "72 ?? ?? 89 ?? ?? ?? ?? 00 ?? 8B ?? E8 ?? ?? ?? ?? ?? 8B ?? ?? 83 C4"
+        },
+        "expected": "72",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "max_bb_mood",
+      "name": "Max BB Mood",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_bb_mood.asm"
+      }
+    },
+    {
+      "id": "infinite_water",
+      "name": "Infinite Water",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DS2.exe",
+          "pattern": "C5 FA 5C C1 C5 FA 11 ?? C5 ?? 59 ?? ?? ?? ?? ?? C5 ?? 58"
+        },
+        "expected": "C5 FA 5C C1",
+        "enabled": "0F 1F 40 00"
+      }
+    },
+    {
+      "id": "infinite_urine",
+      "name": "Infinite Urine",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_urine.asm"
+      }
+    },
+    {
+      "id": "equipment_battery",
+      "name": "Infinite Equipment Battery",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/equipment_battery.asm"
+      }
+    },
+    {
+      "id": "equipment_durability",
+      "name": "Infinite Equipment Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/equipment_durability.asm"
+      }
+    },
+    {
+      "id": "vehicle_battery",
+      "name": "Infinite Vehicle Battery",
+      "control": "toggle",
+      "requires": [
+        "vehicle"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_vehicle_battery.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "vehicle_durability",
+      "name": "Infinite Vehicle Durability",
+      "control": "toggle",
+      "requires": [
+        "vehicle"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_vehicle_durability.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "structure_durability",
+      "name": "Infinite Structure Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/structure_durability.asm"
+      }
+    },
+    {
+      "id": "max_contents_durability",
+      "name": "Max Contents Durability",
+      "control": "toggle",
+      "requires": [
+        "cargo"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_max_contents_durability.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_container_durability",
+      "name": "Max Container Durability",
+      "control": "toggle",
+      "requires": [
+        "cargo"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_max_container_durability.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "less_falling",
+      "name": "Less Likely to Fall Down",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DS2.exe",
+          "pattern": "3A D1 77 ?? 80 ?? ?? ?? 00 00 00 0F 84 ?? ?? 00 00"
+        },
+        "expected": "3A D1 77",
+        "enabled": "38 D2 EB"
+      }
+    },
+    {
+      "id": "zero_weight",
+      "name": "Zero Weight",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/zero_weight.asm"
+      }
+    },
+    {
+      "id": "weight_limit",
+      "name": "Edit Weight Limit (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "carry_limit"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_weight_limit.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_bandwidth",
+      "name": "Infinite Chiral Bandwidth",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_bandwidth.asm"
+      }
+    },
+    {
+      "id": "easy_upgrade",
+      "name": "Easy Upgrade Structure",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/easy_upgrade.asm"
+      }
+    },
+    {
+      "id": "edit_chiral_crystals",
+      "name": "Edit Chiral Crystals (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "materials"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_chiral_crystals.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_resins",
+      "name": "Edit Resins (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "materials"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_resins.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_metals",
+      "name": "Edit Metals (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "materials"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_metals.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_ceramics",
+      "name": "Edit Ceramics (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "materials"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_ceramics.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_chemicals",
+      "name": "Edit Chemicals (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "materials"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_chemicals.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_special_alloys",
+      "name": "Edit Special Alloys (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "materials"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_special_alloys.lua"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_freeze_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "time_speed",
+      "name": "Time Pass Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_time_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "load_location",
+      "name": "Teleport to Saved Location",
+      "control": "action",
+      "requires": [
+        "location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_load_location.lua"
+        }
+      }
+    },
+    {
+      "id": "go_to_waypoint",
+      "name": "Teleport to Waypoint",
+      "control": "action",
+      "requires": [
+        "location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ds2_go_to_waypoint.lua"
+        }
+      }
+    }
+  ]
+}
