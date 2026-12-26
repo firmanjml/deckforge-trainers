@@ -1,0 +1,469 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 239140,
+    "name": "Dying Light",
+    "process": "DyingLightGame.exe"
+  },
+  "trainer": {
+    "id": "dying_light_port",
+    "name": "Dying Light",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "entity_runtime",
+        "file": "scripts/common/entity_runtime.asm"
+      },
+      {
+        "id": "waypoint_runtime",
+        "file": "scripts/common/waypoint_runtime.asm"
+      },
+      {
+        "id": "movement_runtime",
+        "file": "scripts/common/movement_runtime.asm"
+      },
+      {
+        "id": "experience_runtime",
+        "file": "scripts/common/experience_runtime.asm"
+      },
+      {
+        "id": "daytime_runtime",
+        "file": "scripts/common/daytime_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_stamina.asm"
+      }
+    },
+    {
+      "id": "infinite_weapon_durability",
+      "name": "Infinite Weapon Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_weapon_durability.asm"
+      }
+    },
+    {
+      "id": "infinite_medkits",
+      "name": "Infinite Medkits",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_medkits.asm"
+      }
+    },
+    {
+      "id": "infinite_cash",
+      "name": "Infinite Cash",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_cash.asm"
+      }
+    },
+    {
+      "id": "infinite_items",
+      "name": "Infinite Items",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_items.asm"
+      }
+    },
+    {
+      "id": "infinite_throwables",
+      "name": "Infinite Throwables",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_throwables.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/one_hit_kill.asm"
+      }
+    },
+    {
+      "id": "infinite_survivor_xp",
+      "name": "Infinite Survivor XP",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_survivor_xp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_agility_xp",
+      "name": "Infinite Agility XP",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_agility_xp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_power_xp",
+      "name": "Infinite Power XP",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_power_xp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_legend_xp",
+      "name": "Infinite Legend XP (level up before sleeping)",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_legend_xp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_lockpicks",
+      "name": "Infinite Lockpicks",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_lockpicks.asm"
+      }
+    },
+    {
+      "id": "infinite_lockpick_durability",
+      "name": "Infinite Lockpick Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_lockpick_durability.asm"
+      }
+    },
+    {
+      "id": "infinite_battery",
+      "name": "Infinite Battery",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_battery.asm"
+      }
+    },
+    {
+      "id": "grappling_hook_no_cooldown",
+      "name": "Grappling Hook No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/grappling_hook_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "undetectable_by_special_zombies",
+      "name": "Undetectable by Special Zombies",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_undetectable.lua"
+        },
+        "expected": "F3 0F 58 B7",
+        "enabled": "0F 57 F6 A9"
+      }
+    },
+    {
+      "id": "slow_down_enemies",
+      "name": "Slow Down Enemies",
+      "control": "toggle",
+      "requires": [
+        "entity_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_slow_enemies.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "enemies_cannot_move",
+      "name": "Enemies Cannot Move",
+      "control": "toggle",
+      "requires": [
+        "entity_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_freeze_enemies.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_speed",
+      "name": "Super Speed",
+      "control": "toggle",
+      "requires": [
+        "entity_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_super_speed.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "requires": [
+        "entity_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_super_jump.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "freeze_challenge_timer",
+      "name": "Freeze Challenge Timer",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/freeze_challenge_timer.asm"
+      }
+    },
+    {
+      "id": "daytime_add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_change_daytime.lua"
+        }
+      }
+    },
+    {
+      "id": "daytime_subtract_hour",
+      "name": "Daytime -1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": -1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_change_daytime.lua"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "control": "action",
+      "requires": [
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "undo_teleport",
+      "name": "Undo Teleport",
+      "control": "action",
+      "requires": [
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_undo_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport to Waypoint",
+      "control": "action",
+      "requires": [
+        "entity_runtime",
+        "waypoint_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dl1_teleport_waypoint.lua"
+        }
+      }
+    }
+  ]
+}
