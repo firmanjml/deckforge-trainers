@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1175830,
+    "name": "Legend of Mana",
+    "process": "Legend of Mana.exe"
+  },
+  "trainer": {
+    "id": "legend_of_mana_port",
+    "name": "Legend of Mana",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "battle",
+        "file": "scripts/common/battle.asm"
+      },
+      {
+        "id": "money",
+        "file": "scripts/common/money.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      },
+      {
+        "id": "item_storage",
+        "file": "scripts/common/item_storage.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "battle"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/lom_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "battle"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/lom_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_st_meter",
+      "name": "Max ST Meter",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_st_meter.asm"
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp",
+      "control": "toggle",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/lom_infinite_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/lom_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/lom_money_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "obtain_all_items",
+      "name": "Obtain All Items - Amount",
+      "control": "number",
+      "min": 0,
+      "max": 99,
+      "requires": [
+        "item_storage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/lom_item_amount.lua"
+        }
+      }
+    }
+  ]
+}
