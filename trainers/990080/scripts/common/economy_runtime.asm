@@ -1,6 +1,7 @@
 [ENABLE]
-aobscanmodule(hl_economy_site,HogwartsLegacy.exe,F3 0F 10 B6 28 24 00 00 ?? 89 ?? 24 ?? 74)
-assert(hl_economy_site,F3 0F 10 B6 28 24 00 00)
+aobscanmodule(hl_economy_context,HogwartsLegacy.exe,48 8D ?? ?? ?? ?? ?? F3 0F 10 B6 28 25 00 00)
+aobscanregion(hl_economy_site,hl_economy_context+0x7,hl_economy_context+0xE,F3 0F 10 B6 28 25 00 00)
+assert(hl_economy_site,F3 0F 10 B6 28 25 00 00)
 alloc(hl_economy_mem,1024,hl_economy_site)
 label(hl_economy_return)
 label(hl_economy_done)
@@ -9,7 +10,7 @@ label(hl_economy_zero_cost)
 label(hl_economy_gain_multiplier)
 
 hl_economy_mem:
-  movss xmm6,[rsi+0x2428]
+  movss xmm6,[rsi+0x2528]
   pushfq
   push rax
   mov rax,[hl_player]
@@ -47,7 +48,7 @@ registersymbol(hl_economy_gain_multiplier)
 
 [DISABLE]
 hl_economy_site:
-  db F3 0F 10 B6 28 24 00 00
+  db F3 0F 10 B6 28 25 00 00
 unregistersymbol(hl_economy_gain_multiplier)
 unregistersymbol(hl_economy_zero_cost)
 unregistersymbol(hl_economy_site)

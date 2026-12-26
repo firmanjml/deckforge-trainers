@@ -1,5 +1,6 @@
 [ENABLE]
-aobscanmodule(hl_spell_site,HogwartsLegacy.exe,F3 0F 10 B6 48 0B 00 00 ?? 89 ?? 24 ?? 74)
+aobscanmodule(hl_spell_context,HogwartsLegacy.exe,48 8D ?? ?? ?? ?? ?? F3 0F 10 B6 48 0B 00 00)
+aobscanregion(hl_spell_site,hl_spell_context+0x7,hl_spell_context+0xE,F3 0F 10 B6 48 0B 00 00)
 assert(hl_spell_site,F3 0F 10 B6 48 0B 00 00)
 alloc(hl_spell_mem,1024,hl_spell_site)
 label(hl_spell_done)

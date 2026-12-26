@@ -1,14 +1,13 @@
 [ENABLE]
-aobscanmodule(hl_plant_scan,HogwartsLegacy.exe,41 0F 4D ?? 41 89 8A 08 01 00 00 C3)
-aobscanregion(hl_plant_site,hl_plant_scan+4,hl_plant_scan+0xA,41 89 8A 08 01 00 00)
-assert(hl_plant_site,41 89 8A 08 01 00 00)
+aobscanmodule(hl_plant_site,HogwartsLegacy.exe,41 89 85 08 01 00 00 ?? 3B ?? ?? ?? ?? ?? 0F 85 ?? ?? ?? ?? E8)
+assert(hl_plant_site,41 89 85 08 01 00 00)
 alloc(hl_plant_mem,1024,hl_plant_site)
 label(hl_plant_return)
 
 hl_plant_mem:
-  mov ecx,0
-  mov [r10+0x100],ecx
-  mov [r10+0x108],ecx
+  mov eax,0
+  mov [r13+0x100],eax
+  mov [r13+0x108],eax
   jmp hl_plant_return
 
 hl_plant_site:
@@ -20,6 +19,6 @@ registersymbol(hl_plant_site)
 
 [DISABLE]
 hl_plant_site:
-  db 41 89 8A 08 01 00 00
+  db 41 89 85 08 01 00 00
 unregistersymbol(hl_plant_site)
 dealloc(hl_plant_mem)

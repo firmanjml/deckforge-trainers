@@ -1,6 +1,6 @@
 [ENABLE]
-aobscanmodule(hl_loot_site,HogwartsLegacy.exe,49 03 D9 48 8B D3 E8 ?? ?? ?? ?? 8B 53 10 8B ?? 14 8B ?? 18 8B ?? 1C)
-assert(hl_loot_site,49 03 D9 48 8B D3)
+aobscanmodule(hl_loot_site,HogwartsLegacy.exe,49 03 5F 48 48 8B D3 E8 ?? ?? ?? ?? 8B ?? 10 ?? ?? ?? ?? 8B ?? 14 ?? ?? ?? ?? 8B ?? 18 ?? ?? ?? ?? 8B ?? 1C)
+assert(hl_loot_site,49 03 5F 48 48 8B D3)
 alloc(hl_loot_mem,1024,hl_loot_site)
 label(hl_loot_return)
 label(hl_loot_done)
@@ -12,7 +12,7 @@ label(hl_loot_money_multiplier)
 label(hl_loot_item_multiplier)
 
 hl_loot_mem:
-  add rbx,r9
+  add rbx,[r15+0x48]
   mov rdx,rbx
   pushfq
   push rcx
@@ -61,7 +61,7 @@ hl_loot_item_multiplier:
 
 hl_loot_site:
   jmp hl_loot_mem
-  nop
+  nop 2
 hl_loot_return:
 
 registersymbol(hl_loot_site)
@@ -70,7 +70,7 @@ registersymbol(hl_loot_item_multiplier)
 
 [DISABLE]
 hl_loot_site:
-  db 49 03 D9 48 8B D3
+  db 49 03 5F 48 48 8B D3
 unregistersymbol(hl_loot_item_multiplier)
 unregistersymbol(hl_loot_money_multiplier)
 unregistersymbol(hl_loot_site)

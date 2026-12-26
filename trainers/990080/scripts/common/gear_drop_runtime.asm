@@ -1,7 +1,7 @@
 [ENABLE]
-aobscanmodule(hl_gear_anchor,HogwartsLegacy.exe,8B DF 39 ?? ?? 7E ?? ?? ?? ?? ?? ?? ?? 48 63 55 50 49 8D 40 14)
-aobscanregion(hl_gear_site,hl_gear_anchor+0xD,hl_gear_anchor+0x14,48 63 55 50 49 8D 40 14)
-assert(hl_gear_site,48 63 55 50 49 8D 40 14)
+aobscanmodule(hl_gear_anchor,HogwartsLegacy.exe,8B FB 49 63 4F 50 85 C9)
+aobscanregion(hl_gear_site,hl_gear_anchor+2,hl_gear_anchor+7,49 63 4F 50 85 C9)
+assert(hl_gear_site,49 63 4F 50 85 C9)
 alloc(hl_gear_mem,4096,hl_gear_site)
 label(hl_gear_return)
 label(hl_gear_begin)
@@ -34,11 +34,11 @@ hl_gear_begin:
   push rcx
   push rdx
   push rsi
-  mov [hl_gear_saved_probability],ebx
-  mov ebx,[rbp+0x50]
+  mov [hl_gear_saved_probability],edi
+  mov ebx,[r15+0x50]
   cmp ebx,0
   jle hl_gear_done
-  mov rsi,[rbp+0x48]
+  mov rsi,[r15+0x48]
   lea rdx,[hl_gear_legendary_chances]
   xor rax,rax
   xor rcx,rcx
@@ -95,11 +95,11 @@ hl_gear_done:
   pop rcx
   pop rbx
   pop rax
-  mov ebx,[hl_gear_saved_probability]
+  mov edi,[hl_gear_saved_probability]
 hl_gear_original:
   popfq
-  movsxd rdx,dword ptr [rbp+0x50]
-  lea rax,[r8+0x14]
+  movsxd rcx,dword ptr [r15+0x50]
+  test ecx,ecx
   jmp hl_gear_return
 
 align 4
@@ -159,7 +159,7 @@ hl_gear_find_gears:
 
 hl_gear_site:
   jmp hl_gear_mem
-  nop 3
+  nop
 hl_gear_return:
 
 registersymbol(hl_gear_site)
@@ -168,7 +168,7 @@ registersymbol(hl_gear_legendary)
 
 [DISABLE]
 hl_gear_site:
-  db 48 63 55 50 49 8D 40 14
+  db 49 63 4F 50 85 C9
 unregistersymbol(hl_gear_legendary)
 unregistersymbol(hl_gear_extraordinary)
 unregistersymbol(hl_gear_site)
