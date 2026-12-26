@@ -1,0 +1,180 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 2668510,
+    "name": "Red Dead Redemption",
+    "process": "RDR.exe"
+  },
+  "trainer": {
+    "id": "red_dead_redemption_port",
+    "name": "Red Dead Redemption",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "health",
+        "file": "scripts/common/health.asm"
+      },
+      {
+        "id": "daytime",
+        "file": "scripts/common/daytime.asm"
+      },
+      {
+        "id": "inventory",
+        "file": "scripts/common/inventory.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "health"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/rdr_god_mode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/rdr_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_dead_eye",
+      "name": "Infinite Dead Eye",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_dead_eye.asm"
+      }
+    },
+    {
+      "id": "infinite_horse_stamina",
+      "name": "Infinite Horse Stamina",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_horse_stamina.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "RDR.exe",
+          "pattern": "F3 0F 11 ?? ?? ?? 00 00 0F BA ?? 08 73 ?? 0F BA ?? 09 89 ?? ?? ?? 00 00"
+        },
+        "expected": "F3 0F 11",
+        "enabled": "0F 1F 84"
+      }
+    },
+    {
+      "id": "infinite_consumables",
+      "name": "Consumables Won't Decrease",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "RDR.exe",
+          "pattern": "74 ?? FF ?? ?? ?? 00 00 ?? 85 ?? 74 ?? 83 ?? ?? ?? 00 00 00 75 ?? 80"
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/rdr_freeze_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/rdr_add_hour.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "inventory"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/rdr_money.lua"
+        }
+      }
+    }
+  ]
+}
