@@ -1,0 +1,31 @@
+local function need(name)
+  local address = trainer.symbol(name)
+  if address == nil then error("Required trainer component is not active: " .. name) end
+  return address
+end
+
+-- The world position is a global; find an instruction that uses it.
+local world = need("cd_world_position")
+if trainer.read_i64(world) == 0 then
+  local patterns = {
+    { "C7 45 ?? FF FF FF FF C5 FB 11 ?? ?? ?? ?? ?? ?? 89 ?? ?? ?? ?? ?? ?? ?? ?? 24", 11 },
+    { "89 ?? 08 C5 FB 10 ?? ?? ?? ?? ?? C5 FB 11 ?? 10 8B ?? ?? ?? ?? ?? 89 ?? 18 EB", 7 },
+    { "E8 ?? ?? ?? ?? C5 FB 10 ?? ?? C5 FB 11 ?? ?? ?? ?? ?? 8B ?? ?? 89 05", 14 },
+    { "E8 ?? ?? ?? ?? C5 FB 10 ?? 24 ?? C5 FB 11 05 ?? ?? ?? ?? 8B ?? 24 ?? 89 05", 15 },
+    { "F2 0F 11 ?? ?? ?? ?? ?? 8B ?? ?? 89 ?? ?? ?? ?? ?? 88 ?? 24 ?? ?? 8B ?? ?? 8B ?? E8", 4 },
+  }
+  local found = nil
+  for _, entry in ipairs(patterns) do
+    local target = nil
+    for _, match in ipairs(trainer.scan_signature_all("CrimsonDesert.exe", entry[1])) do
+      local operand = match + entry[2]
+      local address = operand + 4 + trainer.read_i32(operand)
+      if target ~= nil and target ~= address then target = nil break end
+      target = address
+    end
+    if target ~= nil then found = target break end
+  end
+  if found == nil then error("Could not find the player's world position in this game build") end
+  trainer.write_i64(world, found)
+end
+return need("cd_teleport_saved")

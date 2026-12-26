@@ -1,0 +1,399 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 3321460,
+    "name": "Crimson Desert Enhanced",
+    "process": "CrimsonDesert.exe"
+  },
+  "trainer": {
+    "id": "crimson_desert_enhanced_port",
+    "name": "Crimson Desert Enhanced",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "defense",
+        "file": "scripts/common/defense.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "damage_alternate",
+        "file": "scripts/common/damage_alternate.asm"
+      },
+      {
+        "id": "damage_alternate_2",
+        "file": "scripts/common/damage_alternate_2.asm"
+      },
+      {
+        "id": "clock",
+        "file": "scripts/common/clock.asm"
+      },
+      {
+        "id": "daytime",
+        "file": "scripts/common/daytime.asm"
+      },
+      {
+        "id": "daytime_alternate",
+        "file": "scripts/common/daytime_alternate.asm"
+      },
+      {
+        "id": "inventory",
+        "file": "scripts/common/inventory.asm"
+      },
+      {
+        "id": "teleport",
+        "file": "scripts/common/teleport.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_health",
+      "name": "Edit Max Health (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_max_health.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_infinite_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_stamina",
+      "name": "Edit Max Stamina (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_max_stamina.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_spirit",
+      "name": "Infinite Spirit",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_infinite_spirit.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_spirit",
+      "name": "Edit Max Spirit (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_max_spirit.lua"
+        }
+      }
+    },
+    {
+      "id": "defense",
+      "name": "Edit Defense (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player",
+        "defense",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_defense_value.lua"
+        }
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_damage_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills_alternate",
+      "name": "Super Damage / One Hit Kills (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_damage_alternate_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills_alternate_2",
+      "name": "Super Damage / One Hit Kills (Alternate Game Build 2)",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage_alternate_2",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_damage_alternate_2_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "edit_selected_item",
+      "name": "Edit Selected Item / Money Amount",
+      "control": "number",
+      "min": 1,
+      "max": 999999999,
+      "requires": [
+        "inventory"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_item_edits.lua"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "clock"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_clock_object.lua"
+        }
+      }
+    },
+    {
+      "id": "add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_daytime_add.lua"
+        }
+      }
+    },
+    {
+      "id": "add_hour_alternate",
+      "name": "Daytime +1 Hour (Alternate Game Build)",
+      "control": "action",
+      "requires": [
+        "daytime_alternate"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_daytime_alternate_add.lua"
+        }
+      }
+    },
+    {
+      "id": "location_slot",
+      "name": "Saved Location Slot (0-9)",
+      "control": "number",
+      "min": 0,
+      "max": 9,
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_location_slot.lua"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_saved",
+      "name": "Teleport to Saved Location",
+      "control": "action",
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_teleport_saved.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_marker",
+      "name": "Teleport to Marker Location",
+      "control": "action",
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cd_teleport_marker.lua"
+        }
+      }
+    }
+  ]
+}
