@@ -1,0 +1,469 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 934700,
+    "name": "Dead Island 2",
+    "process": "DeadIsland-Win64-Shipping.exe"
+  },
+  "trainer": {
+    "id": "dead_island_2_port",
+    "name": "Dead Island 2",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player_pointer",
+        "file": "scripts/common/player_pointer.asm"
+      },
+      {
+        "id": "god_mode_runtime",
+        "file": "scripts/common/god_mode_runtime.asm"
+      },
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "stamina_runtime",
+        "file": "scripts/common/stamina_runtime.asm"
+      },
+      {
+        "id": "player_speed_runtime",
+        "file": "scripts/common/player_speed_runtime.asm"
+      },
+      {
+        "id": "movement_speed_runtime",
+        "file": "scripts/common/movement_speed_runtime.asm"
+      },
+      {
+        "id": "stamina_damage_runtime",
+        "file": "scripts/common/stamina_damage_runtime.asm"
+      },
+      {
+        "id": "damage_runtime",
+        "file": "scripts/common/damage_runtime.asm"
+      },
+      {
+        "id": "one_hit_runtime",
+        "file": "scripts/common/one_hit_runtime.asm"
+      },
+      {
+        "id": "item_check_runtime",
+        "file": "scripts/common/item_check_runtime.asm"
+      },
+      {
+        "id": "item_amount_runtime",
+        "file": "scripts/common/item_amount_runtime.asm"
+      },
+      {
+        "id": "experience_runtime",
+        "file": "scripts/common/experience_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "god_mode_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_godmode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "stamina_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_weapon_durability",
+      "name": "Infinite Weapon Durability",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DeadIsland-Win64-Shipping.exe",
+          "pattern": "F3 0F 5C C8 C6 ?? ?? ?? 00 00 00 0F 2F ?? 72 ?? F3 0F 10"
+        },
+        "expected": "F3 0F 5C C8",
+        "enabled": "0F 1F 40 00"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DeadIsland-Win64-Shipping.exe",
+          "pattern": "74 ?? ?? 8D ?? 08 0F 28 ?? ?? 8B ?? ?? 8B ?? E8"
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "set_player_speed",
+      "name": "Player Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "player_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_playerspeed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_movement_speed",
+      "name": "Movement Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "movement_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "super_stamina_damage",
+      "name": "Super Stamina Damage",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "stamina_damage_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_staminadmg.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "stamina_damage_multiplier",
+      "name": "Stamina Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "stamina_damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_staminadmgmul.lua"
+        }
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "damage_runtime",
+        "one_hit_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_dmg.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_dmgmul.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_defmul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 99999999,
+      "requires": [
+        "item_check_runtime",
+        "item_amount_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_money.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_consumables_parts",
+      "name": "Infinite Consumables & Parts",
+      "control": "toggle",
+      "requires": [
+        "item_check_runtime",
+        "item_amount_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_items.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "items_dont_decrease",
+      "name": "Items Don't Decrease",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/items_dont_decrease.asm"
+      }
+    },
+    {
+      "id": "no_crafting_requirements",
+      "name": "No Crafting Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_crafting_requirements.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DeadIsland-Win64-Shipping.exe",
+          "pattern": "74 ?? ?? 8B ?? ?? ?? 00 00 44 8B C7 ?? ?? ?? E8 ?? ?? ?? ?? ?? 8B ?? 24",
+          "offset": 9
+        },
+        "expected": "44 8B C7",
+        "enabled": "45 31 C0"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DeadIsland-Win64-Shipping.exe",
+          "pattern": "76 ?? F3 0F 10 ?? ?? ?? 00 00 F3 0F 5E ?? F3 0F 58 ?? ?? ?? 00 00"
+        },
+        "expected": "76",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "DeadIsland-Win64-Shipping.exe",
+          "pattern": "85 C0 0F 8E ?? ?? 00 00 ?? ?? ?? E8 ?? ?? ?? ?? ?? 85 ?? 0F 84 ?? ?? 00 00 ?? ?? ?? ?? ?? ?? FF"
+        },
+        "expected": "85 C0",
+        "enabled": "31 C0"
+      }
+    },
+    {
+      "id": "instant_curveball_cooldown",
+      "name": "Instant Curveball Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/instant_curveball_cooldown.asm"
+      }
+    },
+    {
+      "id": "max_fury_gauge",
+      "name": "Max Fury Gauge",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_fury_gauge.asm"
+      }
+    },
+    {
+      "id": "infinite_fury_duration",
+      "name": "Infinite Fury Mode Duration",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_fury_duration.asm"
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/di2_expmul.lua"
+        }
+      }
+    }
+  ]
+}
