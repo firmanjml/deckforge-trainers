@@ -1,0 +1,542 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 397540,
+    "name": "Borderlands 3",
+    "process": "Borderlands3.exe"
+  },
+  "trainer": {
+    "id": "borderlands_3_port",
+    "name": "Borderlands 3",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "recoil",
+        "file": "scripts/common/recoil.asm"
+      },
+      {
+        "id": "fire_rate",
+        "file": "scripts/common/fire_rate.asm"
+      },
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      },
+      {
+        "id": "player_level",
+        "file": "scripts/common/player_level.asm"
+      },
+      {
+        "id": "drop_level",
+        "file": "scripts/common/drop_level.asm"
+      },
+      {
+        "id": "waypoint",
+        "file": "scripts/common/waypoint.asm"
+      },
+      {
+        "id": "player_location",
+        "file": "scripts/common/player_location.asm"
+      },
+      {
+        "id": "currency_ids",
+        "file": "scripts/common/currency_ids.asm"
+      },
+      {
+        "id": "currency",
+        "file": "scripts/common/currency.asm"
+      },
+      {
+        "id": "golden_keys",
+        "file": "scripts/common/golden_keys.asm"
+      },
+      {
+        "id": "money_reward",
+        "file": "scripts/common/money_reward.asm"
+      },
+      {
+        "id": "guardian_tokens",
+        "file": "scripts/common/guardian_tokens.asm"
+      },
+      {
+        "id": "inventory_size",
+        "file": "scripts/common/inventory_size.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_health.asm"
+      }
+    },
+    {
+      "id": "infinite_shield",
+      "name": "Infinite Shield",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_shield.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Borderlands3.exe",
+          "pattern": "8B F2 85 D2 78 ?? 48 89 ?? 24 ?? FF 90"
+        },
+        "expected": "8B F2 85 D2",
+        "enabled": "31 F6 31 D2"
+      }
+    },
+    {
+      "id": "infinite_grenades",
+      "name": "Infinite Grenades",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_grenades.asm"
+      }
+    },
+    {
+      "id": "action_skills_no_cooldown",
+      "name": "Action Skills No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/action_skills_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Borderlands3.exe",
+          "pattern": "75 ?? 48 81 C1 ?? ?? 00 00 41 0F B6 D0 E8 ?? ?? ?? ?? 48 85 C0 74"
+        },
+        "expected": "75",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "requires": [
+        "recoil"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_no_recoil.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "rapid_fire",
+      "name": "Rapid Fire",
+      "control": "toggle",
+      "requires": [
+        "recoil",
+        "fire_rate"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_rapid_fire.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_damage",
+      "name": "Super Damage / One Hit Kill",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_super_damage.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "weapons_no_overheat",
+      "name": "Weapons No Overheat",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Borderlands3.exe",
+          "pattern": "72 ?? F3 0F 5D ?? 0F 28 C8 F6 81 ?? ?? 00 00 08"
+        },
+        "expected": "72",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "vehicles_infinite_boost",
+      "name": "Vehicles Infinite Boost",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/vehicles_infinite_boost.asm"
+      }
+    },
+    {
+      "id": "battle_suit_infinite_fuel",
+      "name": "Battle Suit Infinite Fuel",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/battle_suit_infinite_fuel.asm"
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp",
+      "control": "toggle",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_infinite_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "free_skills",
+      "name": "Learn Skills Without Skill Points",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/free_skills.asm"
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_jump.asm"
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport To Waypoint Location",
+      "control": "action",
+      "requires": [
+        "waypoint",
+        "player_location"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "set_money",
+      "name": "Money (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 2147483647,
+      "requires": [
+        "currency_ids",
+        "currency"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_money.lua"
+        }
+      }
+    },
+    {
+      "id": "set_eridium",
+      "name": "Eridium (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 2147483647,
+      "requires": [
+        "currency_ids",
+        "currency"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_eridium.lua"
+        }
+      }
+    },
+    {
+      "id": "set_golden_keys",
+      "name": "Golden Keys (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 2147483647,
+      "requires": [
+        "currency_ids",
+        "golden_keys"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_golden_keys.lua"
+        }
+      }
+    },
+    {
+      "id": "set_guardian_tokens",
+      "name": "Guardian Tokens (-1 off)",
+      "control": "number",
+      "min": -1,
+      "max": 2147483647,
+      "requires": [
+        "guardian_tokens"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_guardian_tokens.lua"
+        }
+      }
+    },
+    {
+      "id": "set_inventory_size",
+      "name": "Inventory Size (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 200,
+      "requires": [
+        "inventory_size"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_inventory_size.lua"
+        }
+      }
+    },
+    {
+      "id": "max_drop_rate",
+      "name": "Max Drop Rate",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Borderlands3.exe",
+          "pattern": "66 0F 6E F0 0F 5B F6 F3 0F 59 ?? E8 ?? ?? ?? ?? 41 0F 2F ?? 76 ?? 0F 2F F0 77"
+        },
+        "expected": "66 0F 6E F0 0F 5B F6",
+        "enabled": "0F 57 F6 90 90 90 90"
+      }
+    },
+    {
+      "id": "high_legendary_drop_rate",
+      "name": "High Legendary Drop Rate",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/high_legendary_drop_rate.asm"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Borderlands3.exe",
+          "pattern": "41 0F 4C C5 41 FF C0 ?? ?? ?? 45 ?? ?? 72 ?? 4C ?? ?? 10 74 ?? E8 ?? ?? ?? ?? 48 8B ?? 10"
+        },
+        "expected": "41 0F 4C C5",
+        "enabled": "31 C0 90 90"
+      }
+    },
+    {
+      "id": "open_golden_chest",
+      "name": "Open Golden Chest Without Golden Keys",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/open_golden_chest.asm"
+      }
+    },
+    {
+      "id": "drop_level_match",
+      "name": "Enemy Drop Item Level Set To Player Level",
+      "control": "toggle",
+      "requires": [
+        "player_level",
+        "drop_level"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_drop_level_match.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "money_reward"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "damage_to_enemies",
+      "name": "Damage Multiplier To Enemies (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_damage_to_enemies.lua"
+        }
+      }
+    },
+    {
+      "id": "damage_to_player",
+      "name": "Damage Multiplier To Player (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl3_damage_to_player.lua"
+        }
+      }
+    }
+  ]
+}
