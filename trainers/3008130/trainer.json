@@ -1,0 +1,546 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 3008130,
+    "name": "Dying Light: The Beast",
+    "process": "DyingLightGame_TheBeast_x64_rwdi.exe"
+  },
+  "trainer": {
+    "id": "dying_light_the_beast_port",
+    "name": "Dying Light: The Beast",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "vehicle_runtime",
+        "file": "scripts/common/vehicle_runtime.asm"
+      },
+      {
+        "id": "damage_runtime",
+        "file": "scripts/common/damage_runtime.asm"
+      },
+      {
+        "id": "beast_runtime",
+        "file": "scripts/common/beast_runtime.asm"
+      },
+      {
+        "id": "materials_runtime",
+        "file": "scripts/common/materials_runtime.asm"
+      },
+      {
+        "id": "money_runtime",
+        "file": "scripts/common/money_runtime.asm"
+      },
+      {
+        "id": "xp_runtime",
+        "file": "scripts/common/xp_runtime.asm"
+      },
+      {
+        "id": "sprint_runtime",
+        "file": "scripts/common/sprint_runtime.asm"
+      },
+      {
+        "id": "jump_runtime",
+        "file": "scripts/common/jump_runtime.asm"
+      },
+      {
+        "id": "normal_jump_runtime",
+        "file": "scripts/common/normal_jump_runtime.asm"
+      },
+      {
+        "id": "teleport_runtime",
+        "file": "scripts/common/teleport_runtime.asm"
+      },
+      {
+        "id": "waypoint_runtime",
+        "file": "scripts/common/waypoint_runtime.asm"
+      },
+      {
+        "id": "daytime_runtime",
+        "file": "scripts/common/daytime_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health_runtime",
+        "vehicle_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_health_enabled.lua"
+        },
+        "value": 1,
+        "intervalMs": 25,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/stamina_runtime.asm"
+      }
+    },
+    {
+      "id": "enter_beast_mode",
+      "name": "Enter Beast Mode",
+      "control": "action",
+      "requires": [
+        "beast_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_enter_beast.lua"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "infinite_beast_duration",
+      "name": "Infinite Beast Mode Duration",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/beast_duration_runtime.asm"
+      }
+    },
+    {
+      "id": "infinite_weapon_durability",
+      "name": "Infinite Weapon Durability",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/weapon_durability_runtime.asm"
+      }
+    },
+    {
+      "id": "infinite_throwables",
+      "name": "Infinite Throwables",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_throwables.asm"
+      }
+    },
+    {
+      "id": "infinite_arrows",
+      "name": "Infinite Arrows",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/arrows_runtime.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/accuracy_runtime.asm"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_recoil.asm"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/stealth_mode.asm"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "health_runtime",
+        "vehicle_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_one_hit.lua"
+        },
+        "value": 1,
+        "intervalMs": 25,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier",
+      "control": "number",
+      "requires": [
+        "health_runtime",
+        "vehicle_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_damage_multiplier.lua"
+        }
+      },
+      "min": 0.01,
+      "max": 10000
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier",
+      "control": "number",
+      "requires": [
+        "health_runtime",
+        "vehicle_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_defense_multiplier.lua"
+        }
+      },
+      "min": 0.01,
+      "max": 10000
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "teleport_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_save_location.lua"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "control": "action",
+      "requires": [
+        "teleport_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_teleport.lua"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport to Waypoint",
+      "control": "action",
+      "requires": [
+        "teleport_runtime",
+        "waypoint_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_teleport_waypoint.lua"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money",
+      "control": "number",
+      "requires": [
+        "money_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_money.lua"
+        }
+      },
+      "min": 1,
+      "max": 999999999
+    },
+    {
+      "id": "edit_crafting_parts",
+      "name": "Edit Crafting Parts",
+      "control": "number",
+      "requires": [
+        "materials_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_materials.lua"
+        }
+      },
+      "min": 0,
+      "max": 999999999
+    },
+    {
+      "id": "infinite_consumables",
+      "name": "Infinite Consumables",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_consumables.asm"
+      }
+    },
+    {
+      "id": "ignore_crafting_requirements",
+      "name": "Ignore Crafting Requirements",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/crafting_runtime.asm"
+      }
+    },
+    {
+      "id": "ignore_blueprint_upgrade_requirements",
+      "name": "Ignore Blueprint Upgrade Requirements",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/blueprint_runtime.asm"
+      }
+    },
+    {
+      "id": "infinite_xp",
+      "name": "Infinite XP",
+      "control": "toggle",
+      "requires": [
+        "xp_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_infinite_xp.lua"
+        },
+        "value": 1,
+        "intervalMs": 25,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "xp_multiplier",
+      "name": "XP Multiplier",
+      "control": "number",
+      "requires": [
+        "xp_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_xp_multiplier.lua"
+        }
+      },
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "id": "set_sprint_speed",
+      "name": "Set Sprint Speed",
+      "control": "number",
+      "requires": [
+        "sprint_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_sprint_speed.lua"
+        }
+      },
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "set_jump_height",
+      "name": "Set Jump Height",
+      "control": "number",
+      "requires": [
+        "jump_runtime",
+        "normal_jump_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_jump_height.lua"
+        }
+      },
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "id": "infinite_jumps",
+      "name": "Infinite Jumps",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_jumps.asm"
+      }
+    },
+    {
+      "id": "infinite_uv_energy",
+      "name": "Infinite UV Flashlight Energy",
+      "control": "toggle",
+      "requires": [],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/common/uv_runtime.asm"
+      }
+    },
+    {
+      "id": "infinite_lockpick_durability",
+      "name": "Infinite Lockpick Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_lockpick_durability.asm"
+      }
+    },
+    {
+      "id": "easy_lockpicking",
+      "name": "Easy Lockpicking",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/easy_lockpicking.asm"
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_freeze_daytime.lua"
+        },
+        "value": 1,
+        "intervalMs": 25,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "daytime_add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/dlb_daytime_add.lua"
+        },
+        "value": 1
+      }
+    }
+  ]
+}
