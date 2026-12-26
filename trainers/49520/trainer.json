@@ -1,0 +1,448 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 49520,
+    "name": "Borderlands 2",
+    "process": "Borderlands2.exe"
+  },
+  "trainer": {
+    "id": "borderlands_2_port",
+    "name": "Borderlands 2",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "vitals",
+        "file": "scripts/common/vitals.asm"
+      },
+      {
+        "id": "currency",
+        "file": "scripts/common/currency.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      },
+      {
+        "id": "skill_points",
+        "file": "scripts/common/skill_points.asm"
+      },
+      {
+        "id": "tokens",
+        "file": "scripts/common/tokens.asm"
+      },
+      {
+        "id": "fire_interval",
+        "file": "scripts/common/fire_interval.asm"
+      },
+      {
+        "id": "movement",
+        "file": "scripts/common/movement.asm"
+      },
+      {
+        "id": "bonus_stats",
+        "file": "scripts/common/bonus_stats.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_money",
+      "name": "Infinite Money",
+      "control": "toggle",
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_infinite_money.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo / Grenades",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "increase_exp",
+      "name": "Increase Experience",
+      "control": "toggle",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_increase_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Experience",
+      "control": "toggle",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_infinite_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_skill_points",
+      "name": "Infinite Skill Points",
+      "control": "toggle",
+      "requires": [
+        "skill_points"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_infinite_skill_points.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "reset_skill_points",
+      "name": "Reset Skill Points",
+      "control": "action",
+      "requires": [
+        "skill_points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_reset_skill_points.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_badass_tokens",
+      "name": "Infinite Badass Tokens",
+      "control": "toggle",
+      "requires": [
+        "tokens"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_infinite_badass_tokens.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "skill_no_cooldown",
+      "name": "Skill No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/skill_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_one_hit_kill.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "add_money",
+      "name": "Add Money",
+      "control": "toggle",
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_add_money.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "reset_skills",
+      "name": "Reset Skills",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/reset_skills.asm"
+      }
+    },
+    {
+      "id": "rapid_fire",
+      "name": "Rapid Fire",
+      "control": "toggle",
+      "requires": [
+        "fire_interval"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_rapid_fire.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_shield",
+      "name": "Infinite Shield",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_shield.asm"
+      }
+    },
+    {
+      "id": "super_speed",
+      "name": "Super Speed (Movement)",
+      "control": "toggle",
+      "requires": [
+        "movement"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_super_speed.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "requires": [
+        "movement"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_super_jump.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "freeze_enemies",
+      "name": "Enemies Can't Move",
+      "control": "toggle",
+      "requires": [
+        "movement"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_freeze_enemies.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "freeze_points",
+      "name": "Freeze Skill Points & Badass Tokens",
+      "control": "toggle",
+      "requires": [
+        "tokens"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_freeze_points.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_eridium",
+      "name": "Infinite Eridium",
+      "control": "toggle",
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_infinite_eridium.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_recoil.asm"
+      }
+    },
+    {
+      "id": "max_bonus_stats",
+      "name": "Max Bonus Stats",
+      "control": "toggle",
+      "requires": [
+        "bonus_stats"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_max_bonus_stats.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "remove_bonus_stats",
+      "name": "Remove All Bonus Stats",
+      "control": "toggle",
+      "requires": [
+        "bonus_stats"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl2_remove_bonus_stats.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_inventory_space",
+      "name": "Max Inventory Space",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_inventory_space.asm"
+      }
+    },
+    {
+      "id": "infinite_golden_keys",
+      "name": "Infinite Golden Keys",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_golden_keys.asm"
+      }
+    },
+    {
+      "id": "infinite_mission_timer",
+      "name": "Infinite Mission Timer",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_mission_timer.asm"
+      }
+    }
+  ]
+}
