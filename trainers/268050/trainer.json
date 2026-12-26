@@ -1,0 +1,188 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 268050,
+    "name": "The Evil Within",
+    "process": "evilwithin.exe"
+  },
+  "trainer": {
+    "id": "the_evil_within_port",
+    "name": "The Evil Within",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "vitals",
+        "file": "scripts/common/vitals.asm"
+      },
+      {
+        "id": "items",
+        "file": "scripts/common/items.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_infinite_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/one_hit_kills.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_infinite_ammo.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "rapid_fire",
+      "name": "Rapid Fire",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "evilwithin.exe",
+          "pattern": "03 C8 89 4F 48 8B ?? ?? ?? 00 00 85 ?? 7E"
+        },
+        "expected": "03 C8 89 4F 48",
+        "enabled": "90 90 90 90 90"
+      }
+    },
+    {
+      "id": "infinite_matches",
+      "name": "Infinite Matches",
+      "control": "toggle",
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_infinite_matches.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_medical",
+      "name": "Infinite Syringes / Medkits",
+      "control": "toggle",
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_infinite_medical.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_parts",
+      "name": "Infinite Parts",
+      "control": "toggle",
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_infinite_parts.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "edit_upgrade_points",
+      "name": "Edit Upgrade Points (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tew_upgrade_points.lua"
+        }
+      }
+    }
+  ]
+}
