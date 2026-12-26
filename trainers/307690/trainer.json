@@ -1,0 +1,373 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 307690,
+    "name": "Sleeping Dogs: Definitive Edition",
+    "process": "SDHDShip.exe"
+  },
+  "trainer": {
+    "id": "sleeping_dogs_de_port",
+    "name": "Sleeping Dogs: Definitive Edition",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "god_mode_runtime",
+        "file": "scripts/common/god_mode_runtime.asm"
+      },
+      {
+        "id": "face_meter_runtime",
+        "file": "scripts/common/face_meter_runtime.asm"
+      },
+      {
+        "id": "ammo_caller",
+        "file": "scripts/common/ammo_caller.asm"
+      },
+      {
+        "id": "wanted_level_runtime",
+        "file": "scripts/common/wanted_level_runtime.asm"
+      },
+      {
+        "id": "damage_runtime",
+        "file": "scripts/common/damage_runtime.asm"
+      },
+      {
+        "id": "player_data_runtime",
+        "file": "scripts/common/player_data_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "health_runtime",
+        "god_mode_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_godmode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_hp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_face_meter",
+      "name": "Max Face Meter",
+      "control": "toggle",
+      "requires": [
+        "face_meter_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_facemeter.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_face_duration",
+      "name": "Infinite Face Meter Effect Duration",
+      "control": "toggle",
+      "requires": [
+        "face_meter_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_facemeter_duration.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      },
+      "requires": [
+        "ammo_caller"
+      ]
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      },
+      "requires": [
+        "ammo_caller"
+      ]
+    },
+    {
+      "id": "max_triad_score",
+      "name": "Max Triad Score",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_triad_score.asm"
+      }
+    },
+    {
+      "id": "max_cop_score",
+      "name": "Max Cop Score",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_cop_score.asm"
+      }
+    },
+    {
+      "id": "clear_wanted_level",
+      "name": "Clear Wanted Level",
+      "control": "toggle",
+      "requires": [
+        "wanted_level_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_wanted_level.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "health_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_dmg.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "health_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_dmgmul.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "health_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_defmul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money",
+      "control": "number",
+      "min": 0,
+      "max": 999999999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_money.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_cop_exp",
+      "name": "Edit Cop Exp",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_cop_exp.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_triad_exp",
+      "name": "Edit Triad Exp",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_triad_exp.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_face_exp",
+      "name": "Edit Face Exp",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_edit_face.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_cop_points",
+      "name": "Edit Cop Upgrade Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_cop_pts.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_triad_points",
+      "name": "Edit Triad Upgrade Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_triad_pts.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_melee_points",
+      "name": "Edit Melee Upgrade Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "player_data_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sd_melee_pts.lua"
+        }
+      }
+    }
+  ]
+}
