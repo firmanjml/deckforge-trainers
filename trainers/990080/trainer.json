@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 990080,
+    "name": "Hogwarts Legacy",
+    "process": "HogwartsLegacy.exe"
+  },
+  "trainer": {
+    "id": "hogwarts_legacy_port",
+    "name": "Hogwarts Legacy",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player_pointer",
+        "file": "scripts/common/player_pointer.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": ["player_pointer"],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_health.asm"
+      }
+    },
+    {
+      "id": "infinite_ancient_magic",
+      "name": "Infinite Ancient Magic Energy",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "HogwartsLegacy.exe",
+          "pattern": "F3 0F 10 83 ?? ?? 00 00 F3 0F 5D C1 0F 28 ?? 0F 28 ?? F3 0F 11",
+          "offset": 8
+        },
+        "expected": "F3 0F 5D C1",
+        "enabled": "0F 1F 40 00"
+      }
+    },
+    {
+      "id": "infinite_item_usage",
+      "name": "Infinite Item Usage",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "HogwartsLegacy.exe",
+          "pattern": "48 8B ?? 41 B9 FF FF FF FF ?? 88 ?? 24",
+          "offset": 3
+        },
+        "expected": "41 B9 FF FF FF FF",
+        "enabled": "41 B9 00 00 00 00"
+      }
+    },
+    {
+      "id": "instant_spell_cooldown",
+      "name": "Spells Instant Cooldown",
+      "control": "toggle",
+      "requires": ["player_pointer"],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/instant_spell_cooldown.asm"
+      }
+    },
+    {
+      "id": "infinite_broom_boost",
+      "name": "Infinite Broom Boost",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "HogwartsLegacy.exe",
+          "pattern": "41 0F 28 D0 F3 0F 10 ?? ?? 0F 57 ?? E8 ?? ?? ?? ?? F3 0F 11 ?? ?? 0F 54 ?? ?? ?? ?? ?? 0F 2F ?? ?? ?? ?? ?? ?? ?? 80"
+        },
+        "expected": "41 0F 28 D0",
+        "enabled": "0F 57 D2 90"
+      }
+    },
+    {
+      "id": "no_brew_potion_requirements",
+      "name": "No Brew Potion Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_brew_potion_requirements.asm"
+      }
+    },
+    {
+      "id": "instant_grow_plants",
+      "name": "Instant Grow Plants",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/instant_grow_plants.asm"
+      }
+    },
+    {
+      "id": "instant_brew_potions",
+      "name": "Instant Brew Potions",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/instant_brew_potions.asm"
+      }
+    }
+  ]
+}
