@@ -1,0 +1,319 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 962130,
+    "name": "Grounded",
+    "process": "Maine-Win64-Shipping.exe"
+  },
+  "trainer": {
+    "id": "grounded_port",
+    "name": "Grounded",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "stats",
+        "file": "scripts/common/stats.asm"
+      },
+      {
+        "id": "movement",
+        "file": "scripts/common/movement.asm"
+      },
+      {
+        "id": "health",
+        "file": "scripts/common/health.asm"
+      },
+      {
+        "id": "daytime",
+        "file": "scripts/common/daytime.asm"
+      },
+      {
+        "id": "raw_science",
+        "file": "scripts/common/raw_science.asm"
+      },
+      {
+        "id": "jump_check",
+        "file": "scripts/common/jump_check.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "stats",
+        "movement",
+        "health"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_shield",
+      "name": "Max Shield / Block",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_shield.asm"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_stamina.asm"
+      }
+    },
+    {
+      "id": "no_hunger",
+      "name": "No Hunger",
+      "control": "toggle",
+      "requires": [
+        "stats"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_no_hunger.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_thirst",
+      "name": "No Thirst",
+      "control": "toggle",
+      "requires": [
+        "stats"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_no_thirst.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_oxygen",
+      "name": "Infinite Oxygen",
+      "control": "toggle",
+      "requires": [
+        "stats"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_infinite_oxygen.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_analyzer_charges",
+      "name": "Infinite Analyzer Charges",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_analyzer_charges.asm"
+      }
+    },
+    {
+      "id": "infinite_items",
+      "name": "Infinite Items",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_items.asm"
+      }
+    },
+    {
+      "id": "infinite_tool_durability",
+      "name": "Infinite Tools Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_tool_durability.asm"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "requires": [
+        "stats",
+        "movement",
+        "health"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_one_hit_kill.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_freeze_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "daytime_forward",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1163984896,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_daytime_step.lua"
+        }
+      }
+    },
+    {
+      "id": "daytime_back",
+      "name": "Daytime -1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 3311468544,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_daytime_step.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_raw_science",
+      "name": "Edit Raw Science",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "raw_science"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_raw_science_value.lua"
+        }
+      }
+    },
+    {
+      "id": "set_move_speed",
+      "name": "Move Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "stats",
+        "movement"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/grd_movement_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_jumps",
+      "name": "Infinite Jumps",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Maine-Win64-Shipping.exe",
+          "pattern": "84 C0 74 ?? 48 8B ?? ?? ?? 00 00 8B ?? ?? ?? 00 00 C1 ?? 03 80 ?? 01"
+        },
+        "expected": "84 C0",
+        "enabled": "0C 01"
+      },
+      "requires": [
+        "jump_check"
+      ]
+    },
+    {
+      "id": "ignore_crafting_requirement",
+      "name": "Ignore Crafting Requirement",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Maine-Win64-Shipping.exe",
+          "pattern": "E8 ?? ?? ?? ?? ?? 85 ?? 74 ?? ?? 8B ?? E8 ?? ?? ?? ?? 84 C0 74 ?? ?? 8B ?? E8 ?? ?? ?? ?? 84 C0 74 ?? ?? 01",
+          "offset": 18
+        },
+        "expected": "84 C0",
+        "enabled": "30 C0"
+      }
+    },
+    {
+      "id": "easy_building",
+      "name": "Easy Building / Min. Building Requirement",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/easy_building.asm"
+      }
+    }
+  ]
+}
