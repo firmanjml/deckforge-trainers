@@ -1,0 +1,279 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1593500,
+    "name": "God of War",
+    "process": "GoW.exe"
+  },
+  "trainer": {
+    "id": "god_of_war_port",
+    "name": "God of War",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "combat",
+        "file": "scripts/common/combat.asm"
+      },
+      {
+        "id": "meters",
+        "file": "scripts/common/meters.asm"
+      },
+      {
+        "id": "resources",
+        "file": "scripts/common/resources.asm"
+      },
+      {
+        "id": "resource_gain",
+        "file": "scripts/common/resource_gain.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_god_mode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_rage",
+      "name": "Infinite Rage",
+      "control": "toggle",
+      "requires": [
+        "meters"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_infinite_rage.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_arrows",
+      "name": "Infinite Arrows",
+      "control": "toggle",
+      "requires": [
+        "meters"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_infinite_arrows.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "instant_skill_cooldown",
+      "name": "Skills Instant Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "GoW.exe",
+          "pattern": "F3 0F 5F C7 0F 2F C7 F3 0F 11"
+        },
+        "expected": "F3 0F 5F C7",
+        "enabled": "F3 0F 10 C7"
+      }
+    },
+    {
+      "id": "ignore_crafting_requirements",
+      "name": "Ignore Crafting / Upgrade Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "GoW.exe",
+          "pattern": "84 C0 74 ?? 48 ?? ?? 48 ?? ?? 7C ?? ?? 01"
+        },
+        "expected": "84 C0",
+        "enabled": "0C 01"
+      }
+    },
+    {
+      "id": "one_hit_stun",
+      "name": "One Hit Stun",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/one_hit_stun.asm"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_defense_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_hacksilver",
+      "name": "Edit Hacksilver (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999999,
+      "requires": [
+        "resources"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_hacksilver_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "hacksilver_multiplier",
+      "name": "Hacksilver Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "resource_gain"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_hacksilver_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_xp",
+      "name": "Edit XP (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999999,
+      "requires": [
+        "resources"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_xp_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "xp_multiplier",
+      "name": "XP Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "resource_gain"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/gow_xp_multiplier.lua"
+        }
+      }
+    }
+  ]
+}
