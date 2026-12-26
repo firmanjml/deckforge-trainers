@@ -1,0 +1,189 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 8870,
+    "name": "BioShock Infinite",
+    "process": "BioShockInfinite.exe"
+  },
+  "trainer": {
+    "id": "bioshock_infinite_port",
+    "name": "BioShock Infinite",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "money",
+        "file": "scripts/common/money.asm"
+      },
+      {
+        "id": "jump_landing",
+        "file": "scripts/common/jump_landing.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bsi_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_salts",
+      "name": "Infinite Salts",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_salts.asm"
+      }
+    },
+    {
+      "id": "infinite_shield",
+      "name": "Infinite Shield",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bsi_infinite_shield.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "songbird_no_cooldown",
+      "name": "Songbird No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/songbird_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "super_speed",
+      "name": "Super Speed (Movement)",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bsi_super_speed.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_jump.asm"
+      },
+      "requires": [
+        "jump_landing"
+      ]
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/one_hit_kill.asm"
+      }
+    },
+    {
+      "id": "infinite_money",
+      "name": "Infinite Money",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_money.asm"
+      }
+    },
+    {
+      "id": "infinite_lockpicks",
+      "name": "Infinite Lockpicks",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_lockpicks.asm"
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bsi_money_multiplier.lua"
+        }
+      }
+    }
+  ]
+}
