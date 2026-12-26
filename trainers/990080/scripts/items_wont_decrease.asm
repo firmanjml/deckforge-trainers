@@ -1,5 +1,3 @@
-// Only the source's consumable/resource item categories suppress negative changes.
-
 [ENABLE]
 aobscanmodule(hl_items_site,HogwartsLegacy.exe,44 89 4C 24 20 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 57 ?? 8D ?? 24 ?? ?? FF FF ?? 81 ?? ?? ?? 00 00)
 assert(hl_items_site,44 89 4C 24 20)

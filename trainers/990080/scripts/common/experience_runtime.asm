@@ -1,5 +1,3 @@
-// No trainer/game executable was run. Changes apply when XP is gained.
-
 [ENABLE]
 aobscanmodule(hl_exp_site,HogwartsLegacy.exe,F3 0F 10 81 08 24 00 00 C3)
 assert(hl_exp_site,F3 0F 10 81 08 24 00 00)

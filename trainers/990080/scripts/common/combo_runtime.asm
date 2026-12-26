@@ -1,4 +1,3 @@
-// Original bytes contain no relative branch and can be replayed verbatim.
 [ENABLE]
 aobscanmodule(hl_combat_combo_context,HogwartsLegacy.exe,80 FA 08 0F 84 ?? ?? 00 00 F3 0F 10 81 ?? ?? 00 00)
 aobscanregion(hl_combat_combo_site,hl_combat_combo_context+9,hl_combat_combo_context+0x10,F3 0F 10 81 ?? ?? 00 00)

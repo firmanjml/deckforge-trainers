@@ -1,6 +1,3 @@
-// Clear both source-observed timer fields when the game updates plant growth.
-// Timer/value changes are not undone when the code hook is disabled.
-
 [ENABLE]
 aobscanmodule(hl_plant_scan,HogwartsLegacy.exe,41 0F 4D ?? 41 89 8A 08 01 00 00 C3)
 aobscanregion(hl_plant_site,hl_plant_scan+4,hl_plant_scan+0xA,41 89 8A 08 01 00 00)

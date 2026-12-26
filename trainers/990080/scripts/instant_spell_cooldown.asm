@@ -1,5 +1,3 @@
-// Set the player's cooldown-rate result to the source's 100; leave other actors alone.
-
 [ENABLE]
 aobscanmodule(hl_spell_site,HogwartsLegacy.exe,F3 0F 10 B6 48 0B 00 00 ?? 89 ?? 24 ?? 74)
 assert(hl_spell_site,F3 0F 10 B6 48 0B 00 00)

@@ -1,5 +1,3 @@
-// Disabling restores code; discovered location flags remain set, as in the source.
-
 [ENABLE]
 aobscanmodule(hl_fast_travel_site,HogwartsLegacy.exe,80 B9 ?? ?? 00 00 00 74 ?? ?? C0 48 83 C4 ?? C3 80 ?? ?? ?? 00 00 01 75)
 assert(hl_fast_travel_site,80 B9 ?? ?? 00 00 00)

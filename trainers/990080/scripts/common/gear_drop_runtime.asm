@@ -1,7 +1,3 @@
-// No trainer/game executable was run. Legendary takes priority over extraordinary.
-// Original helper machine code is retained verbatim, including its gear-name strings.
-// Its RIP-relative data references require tables exactly 0x100 bytes before it.
-
 [ENABLE]
 aobscanmodule(hl_gear_anchor,HogwartsLegacy.exe,8B DF 39 ?? ?? 7E ?? ?? ?? ?? ?? ?? ?? 48 63 55 50 49 8D 40 14)
 aobscanregion(hl_gear_site,hl_gear_anchor+0xD,hl_gear_anchor+0x14,48 63 55 50 49 8D 40 14)
@@ -113,7 +109,7 @@ hl_gear_legendary:
   dd 0
 
 // The next 0x100 bytes reproduce the source table/helper relative layout.
-align 16
+align 0x10
 hl_gear_legendary_chances:
   dq 0
   dq 0
@@ -177,4 +173,3 @@ unregistersymbol(hl_gear_legendary)
 unregistersymbol(hl_gear_extraordinary)
 unregistersymbol(hl_gear_site)
 dealloc(hl_gear_mem)
-

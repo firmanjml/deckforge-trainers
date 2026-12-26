@@ -1,6 +1,3 @@
-// Use the source's 100000 timer delta, then replay both displaced instructions.
-// Completed brewing progress is not undone when the code hook is disabled.
-
 [ENABLE]
 aobscanmodule(hl_brew_scan,HogwartsLegacy.exe,F2 0F 59 ?? F2 48 0F 2C ?? 48 8B 4F 58 48 03 CB)
 aobscanregion(hl_brew_site,hl_brew_scan+9,hl_brew_scan+0xF,48 8B 4F 58 48 03 CB)

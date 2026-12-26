@@ -27,7 +27,7 @@ hl_combat_movement_original:
   pop rax
   popfq
   movss xmm0,[rdi]
-  andps xmm0,xmm1
+  db 0F 54 C1 // andps xmm0,xmm1
   jmp hl_combat_movement_return
 
 align 4

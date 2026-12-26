@@ -1,5 +1,3 @@
-// Zero the required amount, then replay the load and comparison for the following branch.
-
 [ENABLE]
 aobscanmodule(hl_brew_req_site,HogwartsLegacy.exe,8B 48 0C 39 48 08 7F ?? 48 83 ?? 10 ?? ?? ?? 75 ?? ?? 01)
 assert(hl_brew_req_site,8B 48 0C 39 48 08)

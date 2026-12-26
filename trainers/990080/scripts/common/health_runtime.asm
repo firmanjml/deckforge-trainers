@@ -1,4 +1,3 @@
-// Shared hook for Infinite Health and Edit Max Health. Requires hl_player.
 [ENABLE]
 aobscanmodule(hl_combat_health_site,HogwartsLegacy.exe,F3 0F 10 81 A4 01 00 00 C3 0F 57 ?? C3)
 aobscanmodule(hl_combat_max_health_guard,HogwartsLegacy.exe,F3 0F 10 81 18 0E 00 00 C3)

@@ -1,5 +1,3 @@
-// No trainer/game executable was run. Multiplier 0 disables the source option.
-
 [ENABLE]
 aobscanmodule(hl_loot_site,HogwartsLegacy.exe,49 03 D9 48 8B D3 E8 ?? ?? ?? ?? 8B 53 10 8B ?? 14 8B ?? 18 8B ?? 1C)
 assert(hl_loot_site,49 03 D9 48 8B D3)

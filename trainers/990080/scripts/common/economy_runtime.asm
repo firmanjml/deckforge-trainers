@@ -1,6 +1,3 @@
-// No trainer/game executable was run. Gain multiplier 0 disables that option.
-// The source implements buying gains by returning a negative cost multiplier.
-
 [ENABLE]
 aobscanmodule(hl_economy_site,HogwartsLegacy.exe,F3 0F 10 B6 28 24 00 00 ?? 89 ?? 24 ?? 74)
 assert(hl_economy_site,F3 0F 10 B6 28 24 00 00)

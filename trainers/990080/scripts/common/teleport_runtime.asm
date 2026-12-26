@@ -1,6 +1,3 @@
-// Requires player_pointer. Set a map waypoint, let its coordinates be captured,
-// then write 1 to hl_waypoint_teleport. Source raises destination Z by 5000.
-
 [ENABLE]
 aobscanmodule(hl_tp_scan,HogwartsLegacy.exe,40 38 ?? ?? ?? 00 00 0F 85 ?? ?? 00 00 ?? 8B ?? ?? ?? 00 00 ?? 85 ?? 74 ?? 0F 10 89 ?? ?? 00 00)
 aobscanregion(hl_tp_site,hl_tp_scan+0x19,hl_tp_scan+0x1F,0F 10 89 ?? ?? 00 00)
