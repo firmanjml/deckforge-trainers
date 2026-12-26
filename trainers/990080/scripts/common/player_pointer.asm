@@ -1,5 +1,7 @@
 // This fixed-offset variant captures the player pawn when its getter runs.
 // Other embedded build variants use different hooks and are not selected here.
+// The 32 package options use recovered game scripts. Set Game Speed is omitted:
+// the source delegates it to injected TrSpeedHack_x64.dll, which Forge does not load.
 
 [ENABLE]
 aobscanmodule(hl_player_site,HogwartsLegacy.exe,48 8B 81 78 02 00 00 48 85 C0 75 ?? 48 8B ?? ?? ?? 00 00 C3)

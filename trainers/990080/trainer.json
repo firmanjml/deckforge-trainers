@@ -8,7 +8,7 @@
   "trainer": {
     "id": "hogwarts_legacy_port",
     "name": "Hogwarts Legacy",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "DeckForge"
   },
   "scripts": {
@@ -16,6 +16,66 @@
       {
         "id": "player_pointer",
         "file": "scripts/common/player_pointer.asm"
+      },
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "combo_runtime",
+        "file": "scripts/common/combo_runtime.asm"
+      },
+      {
+        "id": "player_speed_runtime",
+        "file": "scripts/common/player_speed_runtime.asm"
+      },
+      {
+        "id": "movement_speed_runtime",
+        "file": "scripts/common/movement_speed_runtime.asm"
+      },
+      {
+        "id": "damage_runtime",
+        "file": "scripts/common/damage_runtime.asm"
+      },
+      {
+        "id": "defense_runtime",
+        "file": "scripts/common/defense_runtime.asm"
+      },
+      {
+        "id": "life_leech_runtime",
+        "file": "scripts/common/life_leech_runtime.asm"
+      },
+      {
+        "id": "stealth_runtime",
+        "file": "scripts/common/stealth_runtime.asm"
+      },
+      {
+        "id": "experience_runtime",
+        "file": "scripts/common/experience_runtime.asm"
+      },
+      {
+        "id": "economy_runtime",
+        "file": "scripts/common/economy_runtime.asm"
+      },
+      {
+        "id": "loot_runtime",
+        "file": "scripts/common/loot_runtime.asm"
+      },
+      {
+        "id": "gear_drop_runtime",
+        "file": "scripts/common/gear_drop_runtime.asm"
+      },
+      {
+        "id": "inventory_runtime",
+        "file": "scripts/common/inventory_runtime.asm"
+      },
+      {
+        "id": "talent_runtime",
+        "file": "scripts/common/talent_runtime.asm"
+      },
+      {
+        "id": "teleport_runtime",
+        "file": "scripts/common/teleport_runtime.asm"
       }
     ]
   },
@@ -24,10 +84,41 @@
       "id": "infinite_health",
       "name": "Infinite Health",
       "control": "toggle",
-      "requires": ["player_pointer"],
+      "requires": [
+        "player_pointer",
+        "health_runtime"
+      ],
       "action": {
-        "type": "auto_assembler",
-        "file": "scripts/infinite_health.asm"
+        "type": "freeze",
+        "valueType": "uint32",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_health_enabled.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_max_health",
+      "name": "Edit Max Health",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player_pointer",
+        "health_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_max_health.lua"
+        }
       }
     },
     {
@@ -44,6 +135,26 @@
         },
         "expected": "F3 0F 5D C1",
         "enabled": "0F 1F 40 00"
+      }
+    },
+    {
+      "id": "max_combo",
+      "name": "Max Combo",
+      "control": "toggle",
+      "requires": [
+        "combo_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint32",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_combo_enabled.lua"
+        }
       }
     },
     {
@@ -66,10 +177,306 @@
       "id": "instant_spell_cooldown",
       "name": "Spells Instant Cooldown",
       "control": "toggle",
-      "requires": ["player_pointer"],
+      "requires": [
+        "player_pointer"
+      ],
       "action": {
         "type": "auto_assembler",
         "file": "scripts/instant_spell_cooldown.asm"
+      }
+    },
+    {
+      "id": "set_player_speed",
+      "name": "Set Player Speed",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "player_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_player_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_movement_speed",
+      "name": "Set Movement Speed",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "movement_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_movement_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint32",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_one_hit_enabled.lua"
+        }
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "defense_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_defense_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "life_leech_percent",
+      "name": "Life Leech (%)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "life_leech_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_life_leech_percent.lua"
+        }
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "stealth_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_combat_stealth_enabled.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_xp",
+      "name": "Infinite XP",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_exp_infinite.lua"
+        }
+      }
+    },
+    {
+      "id": "xp_multiplier",
+      "name": "XP Multiplier",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "shop_items_cost_zero",
+      "name": "Shop Items Cost 0 Money",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "economy_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_economy_zero_cost.lua"
+        }
+      }
+    },
+    {
+      "id": "gain_money_when_buying",
+      "name": "Gain Money When Buying Items",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player_pointer",
+        "economy_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_economy_gain_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "loot_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_loot_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "loots_multiplier",
+      "name": "Loots Multiplier",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "loot_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_loot_item_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "max_extraordinary_gear_drop_rate",
+      "name": "Max Extraordinary Gear Drop Rate",
+      "control": "toggle",
+      "requires": [
+        "gear_drop_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_gear_extraordinary.lua"
+        }
+      }
+    },
+    {
+      "id": "max_legendary_gear_drop_rate",
+      "name": "Max Legendary Gear Drop Rate",
+      "control": "toggle",
+      "requires": [
+        "gear_drop_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/hl_gear_legendary.lua"
+        }
       }
     },
     {
@@ -88,12 +495,21 @@
       }
     },
     {
-      "id": "no_brew_potion_requirements",
-      "name": "No Brew Potion Requirements",
+      "id": "infinite_potion_effect_duration",
+      "name": "Infinite Potion Effect Duration",
       "control": "toggle",
       "action": {
         "type": "auto_assembler",
-        "file": "scripts/no_brew_potion_requirements.asm"
+        "file": "scripts/infinite_potion_duration.asm"
+      }
+    },
+    {
+      "id": "items_wont_decrease",
+      "name": "Items Won't Decrease",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/items_wont_decrease.asm"
       }
     },
     {
@@ -112,6 +528,90 @@
       "action": {
         "type": "auto_assembler",
         "file": "scripts/instant_brew_potions.asm"
+      }
+    },
+    {
+      "id": "no_brew_potion_requirements",
+      "name": "No Brew Potion Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_brew_potion_requirements.asm"
+      }
+    },
+    {
+      "id": "ignore_conjuration_requirements",
+      "name": "Ignore Conjuration Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/ignore_conjuration_requirements.asm"
+      }
+    },
+    {
+      "id": "unlock_all_fast_travel_locations",
+      "name": "Unlock All Fast Travel Locations",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/unlock_fast_travel.asm"
+      }
+    },
+    {
+      "id": "edit_max_gear_slots",
+      "name": "Edit Max Gear Slot Count",
+      "control": "number",
+      "min": 0,
+      "max": 500,
+      "requires": [
+        "inventory_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"hl_gear_slot_count\")\nif p == nil then error(\"Required component is not active: hl_gear_slot_count\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "edit_talent_points",
+      "name": "Edit Talent Points",
+      "control": "number",
+      "min": 0,
+      "max": 99,
+      "requires": [
+        "talent_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"hl_talent_points\")\nif p == nil then error(\"Required component is not active: hl_talent_points\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport To Waypoint",
+      "control": "action",
+      "requires": [
+        "player_pointer",
+        "teleport_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"hl_waypoint_teleport\")\nif p == nil then error(\"Required component is not active: hl_waypoint_teleport\") end\nreturn p"
+        }
       }
     }
   ]
