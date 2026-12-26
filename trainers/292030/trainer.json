@@ -1,0 +1,434 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 292030,
+    "name": "The Witcher 3: Wild Hunt",
+    "process": "witcher3.exe"
+  },
+  "trainer": {
+    "id": "witcher_3_port",
+    "name": "The Witcher 3: Wild Hunt",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player_runtime",
+        "file": "scripts/common/player_runtime.asm"
+      },
+      {
+        "id": "gold_runtime",
+        "file": "scripts/common/gold_runtime.asm"
+      },
+      {
+        "id": "entity_runtime",
+        "file": "scripts/common/entity_runtime.asm"
+      },
+      {
+        "id": "stat_runtime",
+        "file": "scripts/common/stat_runtime.asm"
+      },
+      {
+        "id": "progression_runtime",
+        "file": "scripts/common/progression_runtime.asm"
+      },
+      {
+        "id": "daytime_runtime",
+        "file": "scripts/common/daytime_runtime.asm"
+      },
+      {
+        "id": "location_runtime",
+        "file": "scripts/common/location_runtime.asm"
+      },
+      {
+        "id": "waypoint_runtime",
+        "file": "scripts/common/waypoint_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player_runtime",
+        "stat_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "player_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_adrenaline",
+      "name": "Infinite Adrenaline",
+      "control": "toggle",
+      "requires": [
+        "player_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_adrenaline.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "zero_toxicity",
+      "name": "Zero Toxicity",
+      "control": "toggle",
+      "requires": [
+        "player_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_toxicity.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_oxygen",
+      "name": "Infinite Oxygen",
+      "control": "toggle",
+      "requires": [
+        "player_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_oxygen.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_horse_stamina",
+      "name": "Infinite Horse Stamina",
+      "control": "toggle",
+      "requires": [
+        "player_runtime",
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_horse_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "minimum_horse_fear",
+      "name": "Minimum Horse Fear Level",
+      "control": "toggle",
+      "requires": [
+        "player_runtime",
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_horse_fear_lv.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "drain_enemies_stamina",
+      "name": "Drain Enemies Stamina",
+      "control": "toggle",
+      "requires": [
+        "player_runtime",
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_estamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "enemies_cant_attack",
+      "name": "Enemies Can't Attack",
+      "control": "toggle",
+      "requires": [
+        "player_runtime",
+        "entity_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_eattack.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player_runtime",
+        "stat_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_ohk.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "edit_gold",
+      "name": "Edit Gold (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999999,
+      "requires": [
+        "gold_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_money.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_items",
+      "name": "Infinite Items",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "witcher3.exe",
+          "pattern": "41 8B ?? ?? ?? ?? 3B ?? 76 ?? 41 2B C6",
+          "offset": 10
+        },
+        "expected": "41 2B C6",
+        "enabled": "0F 1F 00"
+      }
+    },
+    {
+      "id": "infinite_potions_bombs",
+      "name": "Infinite Potions & Bombs",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_potions_bombs.asm"
+      }
+    },
+    {
+      "id": "infinite_equipment_durability",
+      "name": "Infinite Equipment Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_equipment_durability.asm"
+      }
+    },
+    {
+      "id": "zero_weight",
+      "name": "Zero Weight",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "witcher3.exe",
+          "pattern": "C5 FA 10 80 C8 00 00 00 C5 F8 2F ?? 0F 87 ?? ?? 00 00"
+        },
+        "expected": "C5 FA 10 80 C8 00 00 00",
+        "enabled": "0F 57 C0 48 85 E4 EB 04"
+      }
+    },
+    {
+      "id": "add_exp",
+      "name": "Add 1000 Exp",
+      "control": "action",
+      "requires": [
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1000,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_change_exp.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_skill_points",
+      "name": "Edit Skill Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_skill_points.lua"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Time of Day",
+      "control": "toggle",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "daytime_add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_change_daytime.lua"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "control": "action",
+      "requires": [
+        "location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_to_marker",
+      "name": "Teleport To Marker Location",
+      "control": "action",
+      "requires": [
+        "location_runtime",
+        "waypoint_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/w3_teleport_waypoint.lua"
+        }
+      }
+    }
+  ]
+}
