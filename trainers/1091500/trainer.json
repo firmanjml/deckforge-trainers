@@ -1,0 +1,1046 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1091500,
+    "name": "Cyberpunk 2077",
+    "process": "Cyberpunk2077.exe"
+  },
+  "trainer": {
+    "id": "cyberpunk_2077_port",
+    "name": "Cyberpunk 2077",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player_pointer",
+        "file": "scripts/common/player_pointer.asm"
+      },
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "stat_change_runtime",
+        "file": "scripts/common/stat_change_runtime.asm"
+      },
+      {
+        "id": "stat_regen_runtime",
+        "file": "scripts/common/stat_regen_runtime.asm"
+      },
+      {
+        "id": "inventory_runtime",
+        "file": "scripts/common/inventory_runtime.asm"
+      },
+      {
+        "id": "item_id_runtime",
+        "file": "scripts/common/item_id_runtime.asm"
+      },
+      {
+        "id": "item_decrease_runtime",
+        "file": "scripts/common/item_decrease_runtime.asm"
+      },
+      {
+        "id": "item_amount_runtime",
+        "file": "scripts/common/item_amount_runtime.asm"
+      },
+      {
+        "id": "stat_id_runtime",
+        "file": "scripts/common/stat_id_runtime.asm"
+      },
+      {
+        "id": "stat_value_runtime",
+        "file": "scripts/common/stat_value_runtime.asm"
+      },
+      {
+        "id": "progression_pointer",
+        "file": "scripts/common/progression_pointer.asm"
+      },
+      {
+        "id": "progression_runtime",
+        "file": "scripts/common/progression_runtime.asm"
+      },
+      {
+        "id": "daytime_runtime",
+        "file": "scripts/common/daytime_runtime.asm"
+      },
+      {
+        "id": "location_runtime",
+        "file": "scripts/common/location_runtime.asm"
+      },
+      {
+        "id": "movement_runtime",
+        "file": "scripts/common/movement_runtime.asm"
+      },
+      {
+        "id": "waypoint_runtime",
+        "file": "scripts/common/waypoint_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_regen_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_items",
+      "name": "Infinite Items / Ammo",
+      "control": "toggle",
+      "requires": [
+        "inventory_runtime",
+        "item_decrease_runtime",
+        "item_amount_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_items.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "items_wont_decrease",
+      "name": "Items Won't Decrease",
+      "control": "toggle",
+      "requires": [
+        "inventory_runtime",
+        "item_decrease_runtime",
+        "item_amount_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_itemsdecrease.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "healing_no_cooldown",
+      "name": "Healing Items No Cooldown",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_healings.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "grenades_no_cooldown",
+      "name": "Grenades No Cooldown",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_grenades.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "projectile_launcher_no_cooldown",
+      "name": "Projectile Launch System No Cooldown",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_projectile_launcher.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Cyberpunk2077.exe",
+          "pattern": "66 2B C6 0F B7 ?? 39 ?? ?? 74 ?? 89 ?? ?? C6"
+        },
+        "expected": "66 2B C6",
+        "enabled": "90 90 90"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Cyberpunk2077.exe",
+          "pattern": "74 ?? ?? 8B ?? ?? ?? 8D ?? ?? ?? 8B ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 E8 ?? ?? ?? ?? ?? 8B ?? ?? 8D ?? ?? E8"
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_ohk.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_dmgmul.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_change_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_defmul.lua"
+        }
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Cyberpunk2077.exe",
+          "pattern": "41 38 76 08 0F 84 ?? ?? 00 00 ?? 8D ?? ?? ?? 8B ?? E8"
+        },
+        "expected": "41 38 76 08 0F 84",
+        "enabled": "41 38 76 08 90 E9"
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999999,
+      "requires": [
+        "inventory_runtime",
+        "item_id_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_money.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_xp",
+      "name": "Infinite XP",
+      "control": "toggle",
+      "requires": [
+        "progression_pointer",
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_xp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "xp_multiplier",
+      "name": "XP Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "progression_pointer",
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_xpmul.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_street_cred",
+      "name": "Infinite Street Cred",
+      "control": "toggle",
+      "requires": [
+        "progression_pointer",
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_streetxp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "street_cred_multiplier",
+      "name": "Street Cred Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "progression_pointer",
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_streetxpmul.lua"
+        }
+      }
+    },
+    {
+      "id": "max_skill_progression",
+      "name": "Max Skill XP / Progression",
+      "control": "toggle",
+      "requires": [
+        "progression_pointer",
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skillprogression.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "skill_xp_multiplier",
+      "name": "Skill XP Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "progression_pointer",
+        "progression_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skillprogressionmul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_attribute_points",
+      "name": "Edit Attribute Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_attributes.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_perk_points",
+      "name": "Edit Perk Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_perks.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_relic_points",
+      "name": "Edit Relic Points",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_relics.lua"
+        }
+      }
+    },
+    {
+      "id": "ignore_cyberware_capacity",
+      "name": "Ignore Cyberware Capacity",
+      "control": "toggle",
+      "requires": [
+        "stat_id_runtime",
+        "stat_value_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_cbcapacity.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ram",
+      "name": "Infinite RAM",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "health_runtime",
+        "stat_regen_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_ram.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "freeze_breach_timer",
+      "name": "Freeze Breach Protocol Timer",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "Cyberpunk2077.exe",
+          "pattern": "F3 0F 5C 00 0F 2F ?? F3 0F 11 ?? 77 ?? 83 ?? 00"
+        },
+        "expected": "F3 0F 5C 00",
+        "enabled": "90 90 90 90"
+      }
+    },
+    {
+      "id": "infinite_components",
+      "name": "Infinite Components",
+      "control": "toggle",
+      "requires": [
+        "inventory_runtime",
+        "item_id_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_components.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_quickhack_components",
+      "name": "Infinite Quickhack Components",
+      "control": "toggle",
+      "requires": [
+        "inventory_runtime",
+        "item_id_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_quickhackcomponents.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "edit_max_weight",
+      "name": "Edit Max Carrying Weight (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "stat_id_runtime",
+        "stat_value_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_maxweight.lua"
+        }
+      }
+    },
+    {
+      "id": "set_movement_speed",
+      "name": "Movement Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "stat_id_runtime",
+        "stat_value_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_speedmul.lua"
+        }
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_jump.asm"
+      }
+    },
+    {
+      "id": "infinite_double_jumps",
+      "name": "Infinite Double Jumps",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_double_jumps.asm"
+      }
+    },
+    {
+      "id": "edit_player_level",
+      "name": "Edit Player Level",
+      "control": "number",
+      "min": 1,
+      "max": 60,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_level.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_street_cred_level",
+      "name": "Edit Street Cred Level",
+      "control": "number",
+      "min": 1,
+      "max": 50,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_streetcredlevel.lua"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_freeze_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "daytime_add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_daytime_add.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_headhunter_level",
+      "name": "Edit Headhunter Skill Level",
+      "control": "number",
+      "min": 1,
+      "max": 60,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skill_lv_1.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_netrunner_level",
+      "name": "Edit Netrunner Skill Level",
+      "control": "number",
+      "min": 1,
+      "max": 60,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skill_lv_2.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_shinobi_level",
+      "name": "Edit Shinobi Skill Level",
+      "control": "number",
+      "min": 1,
+      "max": 60,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skill_lv_3.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_solo_level",
+      "name": "Edit Solo Skill Level",
+      "control": "number",
+      "min": 1,
+      "max": 60,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skill_lv_4.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_engineer_level",
+      "name": "Edit Engineer Skill Level",
+      "control": "number",
+      "min": 1,
+      "max": 60,
+      "requires": [
+        "progression_pointer"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_skill_lv_5.lua"
+        }
+      }
+    },
+    {
+      "id": "fly_mode",
+      "name": "Fly Mode",
+      "control": "toggle",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_mode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "set_fly_height",
+      "name": "Fly Height",
+      "control": "number",
+      "min": -1000,
+      "max": 1000,
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_height.lua"
+        }
+      }
+    },
+    {
+      "id": "set_fly_speed",
+      "name": "Fly Speed (0 default)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "fly_north",
+      "name": "Fly North",
+      "control": "toggle",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_north.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "fly_south",
+      "name": "Fly South",
+      "control": "toggle",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_south.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "fly_west",
+      "name": "Fly West",
+      "control": "toggle",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_west.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "fly_east",
+      "name": "Fly East",
+      "control": "toggle",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_fly_east.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "control": "action",
+      "requires": [
+        "location_runtime",
+        "movement_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport To Waypoint",
+      "control": "action",
+      "requires": [
+        "location_runtime",
+        "movement_runtime",
+        "waypoint_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/cp_teleport_waypoint.lua"
+        }
+      }
+    }
+  ]
+}
