@@ -1,0 +1,287 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 892970,
+    "name": "Valheim",
+    "process": "valheim.exe"
+  },
+  "trainer": {
+    "id": "valheim_port",
+    "name": "Valheim",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "setup": [
+      "scripts/common/mono.lua"
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_localDamgeTakenRate')"
+        }
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_staminaRate')"
+        }
+      }
+    },
+    {
+      "id": "infinite_eitr",
+      "name": "Infinite Eitr",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_eitrRate')"
+        }
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.player('m_ghostMode')"
+        }
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 10000.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_playerDamageRate')"
+        }
+      }
+    },
+    {
+      "id": "no_crafting_requirements",
+      "name": "No Crafting Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.player('m_noPlacementCost')"
+        }
+      }
+    },
+    {
+      "id": "infinite_tool_durability",
+      "name": "Infinite Tool / Weapon Durability",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_durabilityRate')"
+        }
+      }
+    },
+    {
+      "id": "infinite_food_duration",
+      "name": "Infinite Food Duration",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.player('m_foodUpdateTimer')"
+        }
+      }
+    },
+    {
+      "id": "infinite_rested_duration",
+      "name": "Infinite Rested Duration",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.status_effect('SE_Rested', 'm_time')"
+        }
+      }
+    },
+    {
+      "id": "fast_skill_level_up",
+      "name": "Fast Skill Level Up",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 10000.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_skillGainRate')"
+        }
+      }
+    },
+    {
+      "id": "no_skill_loss",
+      "name": "No Skill Loss on Death",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "float32",
+        "value": 0.0,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.static('Game', 'm_skillReductionRate')"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.environment('m_debugTimeOfDay')"
+        }
+      }
+    },
+    {
+      "id": "frozen_daytime",
+      "name": "Frozen Daytime (0.5 = noon)",
+      "control": "number",
+      "min": 0,
+      "max": 1,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.environment('m_debugTime')"
+        }
+      }
+    },
+    {
+      "id": "max_carry_weight",
+      "name": "Max Carry Weight (default 300)",
+      "control": "number",
+      "min": 1,
+      "max": 999999,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.player('m_maxCarryWeight')"
+        }
+      }
+    },
+    {
+      "id": "run_speed",
+      "name": "Run Speed (default 7)",
+      "control": "number",
+      "min": 1,
+      "max": 50,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.player('m_runSpeed')"
+        }
+      }
+    },
+    {
+      "id": "jump_force",
+      "name": "Jump Force (default 8)",
+      "control": "number",
+      "min": 1,
+      "max": 50,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return vh.player('m_jumpForce')"
+        }
+      }
+    }
+  ]
+}
