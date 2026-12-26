@@ -1,0 +1,202 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1030300,
+    "name": "Hollow Knight: Silksong",
+    "process": "Hollow Knight Silksong.exe"
+  },
+  "trainer": {
+    "id": "hollow_knight_silksong_port",
+    "name": "Hollow Knight: Silksong",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "setup": [
+      "scripts/common/mono.lua"
+    ],
+    "bootstrap": [
+      {
+        "id": "game_speed",
+        "file": "scripts/common/game_speed.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.method('HeroBox', 'CheckForDamage')"
+        },
+        "expected": "55",
+        "enabled": "C3"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.method('PlayerData', 'TakeHealth')"
+        },
+        "expected": "55",
+        "enabled": "C3"
+      }
+    },
+    {
+      "id": "infinite_silk",
+      "name": "Infinite Silk",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.method('PlayerData', 'TakeSilk')"
+        },
+        "expected": "55",
+        "enabled": "C3"
+      }
+    },
+    {
+      "id": "infinite_tool_usage",
+      "name": "Infinite Tool Usage",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.static_flag('ToolItemManager', 'IsInfiniteToolUseEnabled')"
+        }
+      }
+    },
+    {
+      "id": "equip_anywhere",
+      "name": "Can Equip Tools Anywhere",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.static_flag('CheatManager', 'CanChangeEquipsAnywhere')"
+        }
+      }
+    },
+    {
+      "id": "fast_attack",
+      "name": "Fast Attack",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.method('HeroController', 'CanAttack')"
+        },
+        "expected": "55 48 8B",
+        "enabled": "B0 01 C3"
+      }
+    },
+    {
+      "id": "infinite_dashes",
+      "name": "Infinite Dashes",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.method('HeroController', 'CanDash')"
+        },
+        "expected": "55 48 8B",
+        "enabled": "B0 01 C3"
+      }
+    },
+    {
+      "id": "infinite_jumps",
+      "name": "Infinite Jumps",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.method('HeroController', 'CanDoubleJump')"
+        },
+        "expected": "55 48 8B",
+        "enabled": "B0 01 C3"
+      }
+    },
+    {
+      "id": "edit_rosaries",
+      "name": "Edit Rosaries",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.player_data('geo')"
+        }
+      }
+    },
+    {
+      "id": "edit_shell_shards",
+      "name": "Edit Shell Shards",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "return ss.player_data('ShellShards')"
+        }
+      }
+    },
+    {
+      "id": "game_speed",
+      "name": "Game Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "game_speed"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ss_game_speed_factor.lua"
+        }
+      }
+    }
+  ]
+}
