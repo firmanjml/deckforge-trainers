@@ -1,0 +1,539 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 668580,
+    "name": "Atomic Heart",
+    "process": "AtomicHeart-Win64-Shipping.exe"
+  },
+  "trainer": {
+    "id": "atomic_heart_port",
+    "name": "Atomic Heart",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player_pointer",
+        "file": "scripts/common/player_pointer.asm"
+      },
+      {
+        "id": "player_stats_runtime",
+        "file": "scripts/common/player_stats_runtime.asm"
+      },
+      {
+        "id": "item_use_runtime",
+        "file": "scripts/common/item_use_runtime.asm"
+      },
+      {
+        "id": "ability_check_runtime",
+        "file": "scripts/common/ability_check_runtime.asm"
+      },
+      {
+        "id": "ability_cooldown_runtime",
+        "file": "scripts/common/ability_cooldown_runtime.asm"
+      },
+      {
+        "id": "damage_runtime",
+        "file": "scripts/common/damage_runtime.asm"
+      },
+      {
+        "id": "player_speed_runtime",
+        "file": "scripts/common/player_speed_runtime.asm"
+      },
+      {
+        "id": "movement_speed_runtime",
+        "file": "scripts/common/movement_speed_runtime.asm"
+      },
+      {
+        "id": "jump_runtime",
+        "file": "scripts/common/jump_runtime.asm"
+      },
+      {
+        "id": "resource_runtime",
+        "file": "scripts/common/resource_runtime.asm"
+      },
+      {
+        "id": "recipe_list_check",
+        "file": "scripts/common/recipe_list_check.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "player_stats_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "set_max_health",
+      "name": "Max Health (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000000,
+      "requires": [
+        "player_pointer",
+        "player_stats_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_max_health.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_energy",
+      "name": "Infinite Energy",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "player_stats_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_energy.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "requires": [
+        "item_use_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_ammo.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_recoil.asm"
+      }
+    },
+    {
+      "id": "infinite_cartridge_energy",
+      "name": "Infinite Cartridge Energy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_cartridge_energy.asm"
+      }
+    },
+    {
+      "id": "instant_dodge_cooldown",
+      "name": "Instant Dodge Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/instant_dodge_cooldown.asm"
+      }
+    },
+    {
+      "id": "instant_ability_cooldown",
+      "name": "Instant Special Abilities Cooldown",
+      "control": "toggle",
+      "requires": [
+        "ability_check_runtime",
+        "ability_cooldown_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_abilitycd.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_dmg.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_dmgmul.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_defmul.lua"
+        }
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "AtomicHeart-Win64-Shipping.exe",
+          "pattern": "84 C0 0F 84 ?? ?? 00 00 ?? 89 ?? 24 ?? ?? B0 14 ?? 8B"
+        },
+        "expected": "84 C0",
+        "enabled": "30 C0"
+      }
+    },
+    {
+      "id": "unlock_all_recipes",
+      "name": "Unlock All Crafting & Upgrade Recipes",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/unlock_all_recipes.asm"
+      },
+      "requires": [
+        "recipe_list_check"
+      ]
+    },
+    {
+      "id": "no_crafting_requirements",
+      "name": "No Crafting Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_crafting_requirements.asm"
+      }
+    },
+    {
+      "id": "set_player_speed",
+      "name": "Player Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "player_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_playerspeed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_movement_speed",
+      "name": "Movement Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "movement_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_speed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_jump_height",
+      "name": "Jump Height (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "jump_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_jumpheight.lua"
+        }
+      }
+    },
+    {
+      "id": "consumables_wont_decrease",
+      "name": "Consumables Won't Decrease",
+      "control": "toggle",
+      "requires": [
+        "item_use_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_consumables.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "edit_metal_parts",
+      "name": "Edit Metal Parts (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_1.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_synthetic_materials",
+      "name": "Edit Synthetic Materials (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_2.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_biomaterials",
+      "name": "Edit Biomaterials (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_3.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_superconductors",
+      "name": "Edit Superconductors (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_4.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_chemistries",
+      "name": "Edit Chemistries (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_5.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_microelectronics",
+      "name": "Edit Microelectronics (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_6.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_energy_modules",
+      "name": "Edit Energy Modules (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_7.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_neuromodules",
+      "name": "Edit Neuromodules (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_res_8.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_neuropolymers",
+      "name": "Edit Neuropolymers (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "resource_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/ah_sp_res_1.lua"
+        }
+      }
+    }
+  ]
+}
