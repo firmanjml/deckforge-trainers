@@ -1,0 +1,186 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1798010,
+    "name": "Mega Man Battle Network Legacy Collection Vol. 1",
+    "process": "MMBN_LC1.exe"
+  },
+  "trainer": {
+    "id": "mega_man_battle_network_lc1_port",
+    "name": "Mega Man Battle Network Legacy Collection Vol. 1",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "state",
+        "file": "scripts/common/state.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_god_mode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills (Forces Buster MAX Mode)",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "uint8",
+        "value": 1,
+        "restoreOnDisable": true,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_buster_max.lua"
+        }
+      }
+    },
+    {
+      "id": "max_custom_gauge",
+      "name": "Max Custom Gauge",
+      "control": "toggle",
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_max_custom_gauge.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "instant_win",
+      "name": "Instant Win Battle",
+      "control": "toggle",
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_instant_win.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_random_encounter",
+      "name": "No Random Encounter",
+      "control": "toggle",
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_no_random_encounter.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "fast_random_encounter",
+      "name": "Fast Random Encounter",
+      "control": "toggle",
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_fast_random_encounter.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "edit_zenny",
+      "name": "Edit Zenny (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 9999999,
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_zenny.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_bug_pieces",
+      "name": "Edit Bug Pieces (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 99999,
+      "requires": [
+        "state"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/mmbn_bug_pieces.lua"
+        }
+      }
+    }
+  ]
+}
