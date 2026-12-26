@@ -1,0 +1,212 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 489830,
+    "name": "The Elder Scrolls V: Skyrim Special Edition",
+    "process": "SkyrimSE.exe"
+  },
+  "trainer": {
+    "id": "skyrim_special_edition_port",
+    "name": "The Elder Scrolls V: Skyrim Special Edition",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "vitals",
+        "file": "scripts/common/vitals.asm"
+      },
+      {
+        "id": "gold",
+        "file": "scripts/common/gold.asm"
+      },
+      {
+        "id": "perk_points",
+        "file": "scripts/common/perk_points.asm"
+      },
+      {
+        "id": "jump",
+        "file": "scripts/common/jump.asm"
+      },
+      {
+        "id": "jump_alternate",
+        "file": "scripts/common/jump_alternate.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_magicka",
+      "name": "Infinite Magicka",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_infinite_magicka.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "vitals"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_infinite_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "shouts_no_cooldown",
+      "name": "Dragon Shouts No Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/shouts_no_cooldown.asm"
+      }
+    },
+    {
+      "id": "zero_weight",
+      "name": "Zero Weight",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "SkyrimSE.exe",
+          "pattern": "F3 0F 59 C1 F3 0F 58 F8 49 8B ?? 48 85 C0 0F 85 ?? ?? FF FF F3 0F 58 F7"
+        },
+        "expected": "F3 0F 59 C1 F3 0F 58 F8",
+        "enabled": "0F 57 F6 0F 57 FF 66 90"
+      }
+    },
+    {
+      "id": "no_fall_damage",
+      "name": "No Fall Damage",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_fall_damage.asm"
+      }
+    },
+    {
+      "id": "no_fall_damage_alternate",
+      "name": "No Fall Damage (Alternate Game Build)",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_fall_damage_alternate.asm"
+      }
+    },
+    {
+      "id": "edit_gold",
+      "name": "Edit Gold (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999999,
+      "requires": [
+        "gold"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_gold_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_perk_points",
+      "name": "Edit Perk Points (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 255,
+      "requires": [
+        "perk_points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_perk_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "jump_height",
+      "name": "Jump Height (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "jump"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_jump_factor.lua"
+        }
+      }
+    },
+    {
+      "id": "jump_height_alternate",
+      "name": "Jump Height (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "jump_alternate"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tes_jump_alternate_factor.lua"
+        }
+      }
+    }
+  ]
+}
