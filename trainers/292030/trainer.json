@@ -8,7 +8,7 @@
   "trainer": {
     "id": "witcher_3_port",
     "name": "The Witcher 3: Wild Hunt",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "DeckForge"
   },
   "scripts": {

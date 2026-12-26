@@ -1,5 +1,5 @@
 [ENABLE]
-aobscanmodule(w3_stat_hook_site,witcher3.exe,C5 FA 11 34 88 83 ?? 06 75)
+aobscanmodule(w3_stat_hook_site,witcher3.exe,C5 FA 11 34 88 83 FF 06 75)
 assert(w3_stat_hook_site,C5 FA 11 34 88)
 alloc(w3_stat_hook_mem,0x1000,w3_stat_hook_site)
 label(w3_stat_hook_return)
