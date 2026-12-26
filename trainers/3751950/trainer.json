@@ -1,0 +1,854 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 3751950,
+    "name": "Assassin's Creed Black Flag Resynced",
+    "process": "ACBlackFlag.exe"
+  },
+  "trainer": {
+    "id": "ac_black_flag_resynced_port",
+    "name": "Assassin's Creed Black Flag Resynced",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "damage_alternate",
+        "file": "scripts/common/damage_alternate.asm"
+      },
+      {
+        "id": "oxygen",
+        "file": "scripts/common/oxygen.asm"
+      },
+      {
+        "id": "defense_gauge",
+        "file": "scripts/common/defense_gauge.asm"
+      },
+      {
+        "id": "ship_damage",
+        "file": "scripts/common/ship_damage.asm"
+      },
+      {
+        "id": "ship_pointer",
+        "file": "scripts/common/ship_pointer.asm"
+      },
+      {
+        "id": "ship_pointer_alternate",
+        "file": "scripts/common/ship_pointer_alternate.asm"
+      },
+      {
+        "id": "ship_weapons",
+        "file": "scripts/common/ship_weapons.asm"
+      },
+      {
+        "id": "selected_item",
+        "file": "scripts/common/selected_item.asm"
+      },
+      {
+        "id": "daytime",
+        "file": "scripts/common/daytime.asm"
+      },
+      {
+        "id": "money",
+        "file": "scripts/common/money.asm"
+      },
+      {
+        "id": "money_alternate",
+        "file": "scripts/common/money_alternate.asm"
+      },
+      {
+        "id": "game_speed",
+        "file": "scripts/common/game_speed.asm"
+      },
+      {
+        "id": "game_speed_alternate",
+        "file": "scripts/common/game_speed_alternate.asm"
+      },
+      {
+        "id": "teleport",
+        "file": "scripts/common/teleport.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_god_mode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_oxygen",
+      "name": "Infinite Oxygen",
+      "control": "toggle",
+      "requires": [
+        "oxygen"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_infinite_oxygen.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "oxygen_drain_rate",
+      "name": "Oxygen Drain Rate (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "oxygen"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_oxygen_drain_rate.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo & Darts",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "infinite_remedy",
+      "name": "Infinite Remedy",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "ACBlackFlag.exe",
+          "pattern": "BA 01 00 00 00 ?? ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? ?? ?? 01 ?? 8B ?? 24"
+        },
+        "expected": "BA 01 00 00 00",
+        "enabled": "BA 00 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_smoke_bombs",
+      "name": "Infinite Smoke Bombs",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "ACBlackFlag.exe",
+          "pattern": "45 85 C0 0F ?? ?? ?? ?? ?? ?? 8D ?? ?? ?? 00 00 ?? 8B ?? ?? ?? 8B ?? ?? ?? 00 00 ?? 8B"
+        },
+        "expected": "45 85 C0",
+        "enabled": "45 31 C0"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/stealth_mode.asm"
+      }
+    },
+    {
+      "id": "easy_break_defense",
+      "name": "Easy Break Defense",
+      "control": "toggle",
+      "requires": [
+        "defense_gauge"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_easy_break.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "defense_gauge_multiplier",
+      "name": "Defense Gauge Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "defense_gauge"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_gauge_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_damage_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_damage_defense.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_health_alternate",
+      "name": "Infinite Health (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills_alternate",
+      "name": "Super Damage / One Hit Kills (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_damage_alternate_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier_alternate",
+      "name": "Damage Multiplier (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_damage_alternate_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier_alternate",
+      "name": "Defense Multiplier (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage_alternate",
+        "player"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_damage_alternate_defense.lua"
+        }
+      }
+    },
+    {
+      "id": "ship_infinite_health",
+      "name": "Ship: Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "ship_damage",
+        "ship_pointer",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "ship_one_hit_kills",
+      "name": "Ship: Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "ship_damage",
+        "ship_pointer",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "ship_damage_multiplier",
+      "name": "Ship: Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "ship_damage",
+        "ship_pointer",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "ship_defense_multiplier",
+      "name": "Ship: Defense Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "ship_damage",
+        "ship_pointer",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_defense_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "ship_infinite_health_alternate",
+      "name": "Ship: Infinite Health (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "ship_damage",
+        "ship_pointer_alternate",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "ship_one_hit_kills_alternate",
+      "name": "Ship: Super Damage / One Hit Kills (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "ship_damage",
+        "ship_pointer_alternate",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "ship_damage_multiplier_alternate",
+      "name": "Ship: Damage Multiplier (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "ship_damage",
+        "ship_pointer_alternate",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "ship_defense_multiplier_alternate",
+      "name": "Ship: Defense Multiplier (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "ship_damage",
+        "ship_pointer_alternate",
+        "ship_damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_defense_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "ship_infinite_crew",
+      "name": "Ship: Infinite Crew",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/ship_infinite_crew.asm"
+      }
+    },
+    {
+      "id": "ship_infinite_ammo",
+      "name": "Ship: Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "ACBlackFlag.exe",
+          "pattern": "74 ?? ?? 8D ?? 24 ?? ?? 00 00 C6 ?? 24 ?? 00 C6 ?? 24 ?? 01 ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B"
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "ship_instant_cooldown",
+      "name": "Ship: Instant Weapon Cooldown",
+      "control": "toggle",
+      "requires": [
+        "ship_weapons"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_ship_instant_cooldown.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "ship_clear_wanted",
+      "name": "Ship: Clear Wanted Level",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/ship_clear_wanted.asm"
+      }
+    },
+    {
+      "id": "ship_clear_wanted_alternate",
+      "name": "Ship: Clear Wanted Level (Alternate Game Build)",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/ship_clear_wanted_alternate.asm"
+      }
+    },
+    {
+      "id": "add_money",
+      "name": "Add Money on Next Gain (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 99999999,
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_money_add.lua"
+        }
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "add_money_alternate",
+      "name": "Add Money on Next Gain (0 = off) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 99999999,
+      "requires": [
+        "money_alternate"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_money_alternate_add.lua"
+        }
+      }
+    },
+    {
+      "id": "money_multiplier_alternate",
+      "name": "Money Multiplier (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "money_alternate"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_money_alternate_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_selected_item",
+      "name": "Edit Next Selected Item Amount (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "selected_item"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_selected_item_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Time of Day",
+      "control": "toggle",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_freeze_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_add_hour.lua"
+        }
+      }
+    },
+    {
+      "id": "game_speed",
+      "name": "Game Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "game_speed"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_game_speed_value.lua"
+        }
+      }
+    },
+    {
+      "id": "game_speed_alternate",
+      "name": "Game Speed (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "game_speed_alternate"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_game_speed_alternate_value.lua"
+        }
+      }
+    },
+    {
+      "id": "location_slot",
+      "name": "Saved Location Slot (0-9)",
+      "control": "number",
+      "min": 0,
+      "max": 9,
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_location_slot.lua"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_saved",
+      "name": "Teleport to Saved Location",
+      "control": "action",
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_teleport_saved.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_marker",
+      "name": "Teleport to Marker Location",
+      "control": "action",
+      "requires": [
+        "teleport"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/acbf_teleport_marker.lua"
+        }
+      }
+    }
+  ]
+}
