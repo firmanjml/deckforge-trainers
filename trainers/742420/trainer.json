@@ -1,0 +1,339 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 742420,
+    "name": "Saints Row",
+    "process": "SaintsRow_DX12.exe"
+  },
+  "trainer": {
+    "id": "saints_row_port",
+    "name": "Saints Row",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "damage",
+        "file": "scripts/common/damage.asm"
+      },
+      {
+        "id": "vehicle",
+        "file": "scripts/common/vehicle.asm"
+      },
+      {
+        "id": "vehicle_damage",
+        "file": "scripts/common/vehicle_damage.asm"
+      },
+      {
+        "id": "gun",
+        "file": "scripts/common/gun.asm"
+      },
+      {
+        "id": "rapid_fire_runtime",
+        "file": "scripts/common/rapid_fire_runtime.asm"
+      },
+      {
+        "id": "currency",
+        "file": "scripts/common/currency.asm"
+      },
+      {
+        "id": "notoriety_event",
+        "file": "scripts/common/notoriety_event.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "vehicle_infinite_health",
+      "name": "Vehicle Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "vehicle",
+        "vehicle_damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_vehicle_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_flow",
+      "name": "Infinite Flow",
+      "control": "toggle",
+      "action": {
+        "type": "freeze",
+        "valueType": "int32",
+        "value": 9,
+        "intervalMs": 100,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_infinite_flow.lua"
+        },
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "finisher_instant_cooldown",
+      "name": "Finisher Instant Cooldown",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/finisher_instant_cooldown.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo & Throwables",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_ammo.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "SaintsRow_DX12.exe",
+          "pattern": "80 ?? 00 74 ?? 48 8B ?? 20 ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? ?? 8D",
+          "offset": 3
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "rapid_fire",
+      "name": "Rapid Fire",
+      "control": "toggle",
+      "requires": [
+        "gun",
+        "rapid_fire_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_rapid_fire.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_vehicles",
+      "name": "One Hit Destroy Vehicles",
+      "control": "toggle",
+      "requires": [
+        "vehicle",
+        "vehicle_damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_one_hit_vehicles.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player",
+        "damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "vehicle_damage_multiplier",
+      "name": "Vehicle Damage Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "vehicle",
+        "vehicle_damage"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_vehicle_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_money",
+      "name": "Infinite Money (Next Gain)",
+      "control": "action",
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_infinite_money.lua"
+        }
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp (Next Gain)",
+      "control": "action",
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_infinite_exp.lua"
+        }
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "currency"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/sr_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "no_notoriety_increase",
+      "name": "Won't Increase Notoriety",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "SaintsRow_DX12.exe",
+          "pattern": "0F 5B C9 F3 0F 59 C8 F3 0F 59 ?? F3 0F 2C"
+        },
+        "expected": "0F 5B C9 F3 0F 59 C8",
+        "enabled": "0F 57 C9 F3 0F 59 C8"
+      },
+      "requires": [
+        "notoriety_event"
+      ]
+    }
+  ]
+}
