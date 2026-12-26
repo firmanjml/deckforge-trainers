@@ -1,0 +1,178 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 409710,
+    "name": "BioShock Remastered",
+    "process": "BioshockHD.exe"
+  },
+  "trainer": {
+    "id": "bioshock_remastered_port",
+    "name": "BioShock Remastered",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player",
+        "file": "scripts/common/player.asm"
+      },
+      {
+        "id": "money",
+        "file": "scripts/common/money.asm"
+      },
+      {
+        "id": "adam",
+        "file": "scripts/common/adam.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bs1_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_eve",
+      "name": "Infinite EVE",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_eve.asm"
+      }
+    },
+    {
+      "id": "infinite_items",
+      "name": "Infinite Items",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_items.asm"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_reload.asm"
+      }
+    },
+    {
+      "id": "infinite_money",
+      "name": "Infinite Money",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_money.asm"
+      }
+    },
+    {
+      "id": "infinite_adam",
+      "name": "Infinite ADAM",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_adam.asm"
+      }
+    },
+    {
+      "id": "max_wallet",
+      "name": "Max Wallet Capacity",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/max_wallet.asm"
+      }
+    },
+    {
+      "id": "super_speed",
+      "name": "Super Speed (Movement)",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_speed.asm"
+      }
+    },
+    {
+      "id": "super_jump",
+      "name": "Super Jump",
+      "control": "toggle",
+      "requires": [
+        "player"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bs1_super_jump.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "One Hit Kill",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/one_hit_kill.asm"
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "money"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bs1_money_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "adam_multiplier",
+      "name": "ADAM Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "adam"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bs1_adam_multiplier.lua"
+        }
+      }
+    }
+  ]
+}
