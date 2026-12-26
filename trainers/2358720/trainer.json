@@ -1,0 +1,946 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 2358720,
+    "name": "Black Myth: Wukong",
+    "process": "b1-Win64-Shipping.exe"
+  },
+  "trainer": {
+    "id": "black_myth_wukong_port",
+    "name": "Black Myth: Wukong",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "setup": [
+      "scripts/common/detour.lua",
+      "scripts/common/wukong.lua"
+    ],
+    "bootstrap": [
+      {
+        "id": "attributes",
+        "file": "scripts/common/attributes.asm"
+      },
+      {
+        "id": "attribute_reader",
+        "file": "scripts/common/attribute_reader.asm"
+      },
+      {
+        "id": "attribute_changes",
+        "file": "scripts/common/attribute_changes.asm"
+      },
+      {
+        "id": "skill_cooldown",
+        "file": "scripts/common/skill_cooldown.asm"
+      },
+      {
+        "id": "player_pawn",
+        "file": "scripts/common/player_pawn.asm"
+      },
+      {
+        "id": "move_speed",
+        "file": "scripts/common/move_speed.asm"
+      },
+      {
+        "id": "move_speed_alternate",
+        "file": "scripts/common/move_speed_alternate.asm"
+      },
+      {
+        "id": "player_speed",
+        "file": "scripts/common/player_speed.asm"
+      },
+      {
+        "id": "jump",
+        "file": "scripts/common/jump.asm"
+      },
+      {
+        "id": "clicked_item",
+        "file": "scripts/common/clicked_item.asm"
+      },
+      {
+        "id": "will",
+        "file": "scripts/common/will.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      },
+      {
+        "id": "relics",
+        "file": "scripts/common/relics.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "attributes"
+      ],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/god_mode.asm"
+      }
+    },
+    {
+      "id": "god_mode_alternate",
+      "name": "God Mode / Ignore Hits (Alternate Game Build)",
+      "control": "toggle",
+      "requires": [
+        "attributes"
+      ],
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/god_mode_alternate.asm"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_mana",
+      "name": "Infinite Mana",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_mana.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_stamina.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_focus",
+      "name": "Infinite Focus",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_focus.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_gourd",
+      "name": "Infinite Gourd Usage",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_gourd.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "spell_cooldown",
+      "name": "Instant Spell Cooldown",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "skill_cooldown"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_spell_cooldown.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "transform_cooldown",
+      "name": "Instant Transform Cooldown",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_transform_cooldown.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "transform_duration",
+      "name": "Infinite Transform Duration",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_transform_duration.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_spirit",
+      "name": "Infinite Spirit Energy",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_spirit.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_vessel",
+      "name": "Infinite Vessel Energy",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_infinite_vessel.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_critical_chance",
+      "name": "Max Critical Hit Chance",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_max_critical_chance.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_poise",
+      "name": "Max Poise",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_max_poise.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "prevent_negative_status",
+      "name": "Prevent Negative Status",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_prevent_negative_status.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_damage",
+      "name": "Super Damage / One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_super_damage.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_damage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_defense_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "stamina_consumption",
+      "name": "Stamina Consumption Rate (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_stamina_consumption.lua"
+        }
+      }
+    },
+    {
+      "id": "will_amount",
+      "name": "Edit Will on Next Gain",
+      "control": "number",
+      "min": 0,
+      "max": 2000000000,
+      "requires": [
+        "will"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_will_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "will_multiplier",
+      "name": "Will Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_will_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "exp_to_add",
+      "name": "Add Exp on Next Gain",
+      "control": "number",
+      "min": 0,
+      "max": 100000000,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_exp_to_add.lua"
+        }
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "sparks_amount",
+      "name": "Edit Sparks on Next Use",
+      "control": "number",
+      "min": 0,
+      "max": 9999,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_sparks_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "relic_points",
+      "name": "Edit Relic Points (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 9999,
+      "requires": [
+        "relics"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_relic_points.lua"
+        }
+      }
+    },
+    {
+      "id": "clicked_item_amount",
+      "name": "Edit Clicked Item Amount",
+      "control": "number",
+      "min": 0,
+      "max": 9999,
+      "requires": [
+        "clicked_item"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_clicked_item_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "full_drop_rate",
+      "name": "100% Drop Rate",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "b1-Win64-Shipping.exe",
+          "pattern": "55 48 8B EC 48 83 EC ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? B9 01 00 00 00 ?? ?? ?? E8 ?? ?? ?? ?? ?? ?? ?? 83 ?? 01 7C"
+        },
+        "expected": "55 48 8B EC",
+        "enabled": "B0 01 C3 90"
+      }
+    },
+    {
+      "id": "edit_max_health",
+      "name": "Edit Max Health (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_max_health.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_max_mana",
+      "name": "Edit Max Mana (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_max_mana.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_max_stamina",
+      "name": "Edit Max Stamina (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_max_stamina.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_attack",
+      "name": "Edit Attack (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_attack.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_defense",
+      "name": "Edit Defense (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_defense.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_stamina_recovery",
+      "name": "Edit Stamina Recovery Rate (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_stamina_recovery.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_critical_chance",
+      "name": "Edit Critical Hit Chance % (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 100000,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_critical_chance.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_critical_damage",
+      "name": "Edit Bonus Critical Hit Damage % (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 100000,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_critical_damage.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_damage_bonus",
+      "name": "Edit Damage Bonus % (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 100000,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_damage_bonus.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_damage_reduction",
+      "name": "Edit Damage Reduction % (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "attributes",
+        "attribute_reader"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_damage_reduction.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_chill",
+      "name": "Edit Chill Resistance (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_chill.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_burn",
+      "name": "Edit Burn Resistance (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_burn.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_poison",
+      "name": "Edit Poison Resistance (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_poison.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_shock",
+      "name": "Edit Shock Resistance (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999999,
+      "requires": [
+        "attributes",
+        "attribute_reader",
+        "attribute_changes"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_edit_shock.lua"
+        }
+      }
+    },
+    {
+      "id": "player_speed",
+      "name": "Player Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player_pawn",
+        "player_speed"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_player_speed_factor.lua"
+        }
+      }
+    },
+    {
+      "id": "move_speed",
+      "name": "Movement Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player_pawn",
+        "move_speed"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_move_speed_factor.lua"
+        }
+      }
+    },
+    {
+      "id": "move_speed_alternate",
+      "name": "Movement Speed (0 off / 1 normal) (Alternate Game Build)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player_pawn",
+        "move_speed_alternate"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_move_speed_alternate_factor.lua"
+        }
+      }
+    },
+    {
+      "id": "jump_height",
+      "name": "Jump Height (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "player_pawn",
+        "jump"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bmw_jump_factor.lua"
+        }
+      }
+    }
+  ]
+}
