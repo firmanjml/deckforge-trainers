@@ -1,0 +1,32 @@
+[ENABLE]
+aobscanmodule(dl2_blueprint_requirements_compare_site,gamedll_ph_x64_rwdi.dll,41 0F 48 C4 44 3B F8 7F)
+assert(dl2_blueprint_requirements_compare_site,41 0F 48 C4 44 3B F8)
+alloc(dl2_blueprint_requirements_compare_mem,4096,dl2_blueprint_requirements_compare_site)
+label(dl2_blueprint_requirements_compare_saved)
+label(dl2_blueprint_requirements_compare_return)
+
+dl2_blueprint_requirements_compare_mem:
+mov eax,#9999
+  test eax,eax
+  readmem(dl2_blueprint_requirements_compare_site,7)
+  jmp dl2_blueprint_requirements_compare_return
+
+align 8
+
+dl2_blueprint_requirements_compare_saved:
+  readmem(dl2_blueprint_requirements_compare_site,7)
+
+dl2_blueprint_requirements_compare_site:
+  jmp dl2_blueprint_requirements_compare_mem
+  nop 2
+dl2_blueprint_requirements_compare_return:
+
+registersymbol(dl2_blueprint_requirements_compare_site)
+registersymbol(dl2_blueprint_requirements_compare_saved)
+
+[DISABLE]
+dl2_blueprint_requirements_compare_site:
+  readmem(dl2_blueprint_requirements_compare_saved,7)
+unregistersymbol(dl2_blueprint_requirements_compare_saved)
+unregistersymbol(dl2_blueprint_requirements_compare_site)
+dealloc(dl2_blueprint_requirements_compare_mem)

@@ -1,0 +1,569 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 534380,
+    "name": "Dying Light 2 Stay Human",
+    "process": "DyingLightGame_x64_rwdi.exe"
+  },
+  "trainer": {
+    "id": "dying_light_2_port",
+    "name": "Dying Light 2 Stay Human",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "damage_runtime",
+        "file": "scripts/common/damage_runtime.asm"
+      },
+      {
+        "id": "money_runtime",
+        "file": "scripts/common/money_runtime.asm"
+      },
+      {
+        "id": "experience_runtime",
+        "file": "scripts/common/experience_runtime.asm"
+      },
+      {
+        "id": "agent_experience_runtime",
+        "file": "scripts/common/agent_experience_runtime.asm"
+      },
+      {
+        "id": "daytime_runtime",
+        "file": "scripts/common/daytime_runtime.asm"
+      },
+      {
+        "id": "sprint_runtime",
+        "file": "scripts/common/sprint_runtime.asm"
+      },
+      {
+        "id": "jump_runtime",
+        "file": "scripts/common/jump_runtime.asm"
+      },
+      {
+        "id": "materials_runtime",
+        "file": "scripts/common/materials_runtime.asm"
+      },
+      {
+        "id": "teleport_runtime",
+        "file": "scripts/common/teleport_runtime.asm"
+      },
+      {
+        "id": "waypoint_runtime",
+        "file": "scripts/common/waypoint_runtime.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_health_runtime_on\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "one_hit_kill",
+      "name": "Super Damage/One Hit Kill",
+      "control": "toggle",
+      "requires": [
+        "health_runtime",
+        "damage_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_damage_runtime_one_hit\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "damage_multiplier",
+      "name": "Damage Multiplier",
+      "control": "number",
+      "requires": [
+        "health_runtime",
+        "damage_runtime"
+      ],
+      "min": 0,
+      "max": 1000,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_damage_runtime_multiplier\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier",
+      "control": "number",
+      "requires": [
+        "health_runtime",
+        "damage_runtime"
+      ],
+      "min": 0,
+      "max": 1000,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_damage_runtime_defense_flag\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "infinite_stamina",
+      "name": "Infinite Stamina",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_stamina.asm"
+      }
+    },
+    {
+      "id": "infinite_immunity",
+      "name": "Infinite Immunity",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_immunity.asm"
+      }
+    },
+    {
+      "id": "infinite_weapon_durability",
+      "name": "Infinite Weapon Durability",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/infinite_weapon_durability.asm"
+      }
+    },
+    {
+      "id": "ignore_crafting_requirements",
+      "name": "Ignore Crafting Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/ignore_crafting_requirements.asm"
+      }
+    },
+    {
+      "id": "super_stamina_damage",
+      "name": "Super Stamina Damage",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_stamina_damage.asm"
+      }
+    },
+    {
+      "id": "freeze_challenge_timer",
+      "name": "Freeze Challenge Timer",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/freeze_challenge_timer.asm"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "gamedll_ph_x64_rwdi.dll",
+          "pattern": "84 C0 75 ?? ?? ?? ?? ?? ?? ?? ?? FF ?? ?? ?? 00 00 ?? 8B ?? ?? 8B ?? E8 ?? ?? ?? ?? 41 B8 01 00 00 00"
+        },
+        "expected": "84 C0",
+        "enabled": "0C 01"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "gamedll_ph_x64_rwdi.dll",
+          "pattern": "84 C0 75 ?? ?? ?? ?? ?? ?? ?? ?? FF ?? ?? ?? 00 00 83 ?? ?? ?? 00 00 ?? 75"
+        },
+        "expected": "84 C0",
+        "enabled": "0C 01"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/no_recoil.asm"
+      }
+    },
+    {
+      "id": "stealth_mode",
+      "name": "Stealth Mode",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/stealth_mode.asm"
+      }
+    },
+    {
+      "id": "ignore_blueprint_upgrade_requirements",
+      "name": "Ignore Blueprint Upgrade Requirements",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/ignore_blueprint_upgrade_requirements.asm"
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money",
+      "control": "number",
+      "requires": [
+        "money_runtime"
+      ],
+      "min": 1,
+      "max": 999999999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_money_runtime_request\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "infinite_xp",
+      "name": "Infinite XP",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_experience_runtime_on\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "xp_multiplier",
+      "name": "XP Multiplier",
+      "control": "number",
+      "requires": [
+        "experience_runtime"
+      ],
+      "min": 0,
+      "max": 1000,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_experience_runtime_multiplier\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "edit_bounty_agent_xp",
+      "name": "Edit Bounty Agent's XP",
+      "control": "number",
+      "requires": [
+        "agent_experience_runtime"
+      ],
+      "min": 1,
+      "max": 999999999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_agent_experience_runtime_request\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_daytime_runtime_freeze\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "daytime_add_hour",
+      "name": "Daytime +1 Hour",
+      "control": "action",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_daytime_runtime_add_hour\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "set_sprint_speed",
+      "name": "Set Sprint Speed",
+      "control": "number",
+      "requires": [
+        "sprint_runtime"
+      ],
+      "min": 0,
+      "max": 100,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_sprint_runtime_multiplier\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "set_jump_height",
+      "name": "Set Jump Height",
+      "control": "number",
+      "requires": [
+        "jump_runtime"
+      ],
+      "min": 0,
+      "max": 100,
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_jump_runtime_multiplier\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "infinite_crafting_materials",
+      "name": "Infinite Crafting Materials",
+      "control": "toggle",
+      "requires": [
+        "materials_runtime"
+      ],
+      "action": {
+        "type": "freeze",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_materials_runtime_materials\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1,
+        "intervalMs": 100,
+        "restoreOnDisable": true
+      }
+    },
+    {
+      "id": "edit_watcher_tokens",
+      "name": "Edit Watcher Tokens",
+      "control": "number",
+      "requires": [
+        "materials_runtime"
+      ],
+      "min": 1,
+      "max": 99999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_materials_runtime_watcher\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "edit_harper_tokens",
+      "name": "Edit Harper's Tokens",
+      "control": "number",
+      "requires": [
+        "materials_runtime"
+      ],
+      "min": 1,
+      "max": 99999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_materials_runtime_harper\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "edit_hunter_tokens",
+      "name": "Edit Hunter's Tokens",
+      "control": "number",
+      "requires": [
+        "materials_runtime"
+      ],
+      "min": 1,
+      "max": 99999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_materials_runtime_hunter\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "edit_mutation_samples",
+      "name": "Edit Mutation Samples",
+      "control": "number",
+      "requires": [
+        "materials_runtime"
+      ],
+      "min": 1,
+      "max": 99999,
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_materials_runtime_mutation\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        }
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "teleport_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_teleport_runtime_save\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "control": "action",
+      "requires": [
+        "teleport_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_teleport_runtime_teleport_flag\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport to Waypoint",
+      "control": "action",
+      "requires": [
+        "teleport_runtime",
+        "waypoint_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "code": "local p = trainer.symbol(\"dl2_teleport_runtime_waypoint_flag\")\nif p == nil then error(\"Required runtime is not active\") end\nreturn p"
+        },
+        "value": 1
+      }
+    }
+  ]
+}
