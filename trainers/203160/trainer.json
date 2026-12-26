@@ -1,0 +1,235 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 203160,
+    "name": "Tomb Raider",
+    "process": "TombRaider.exe"
+  },
+  "trainer": {
+    "id": "tomb_raider_2013_port",
+    "name": "Tomb Raider",
+    "version": "0.1.0",
+    "author": "Deckforge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "combat",
+        "file": "scripts/common/combat.asm"
+      },
+      {
+        "id": "items",
+        "file": "scripts/common/items.asm"
+      },
+      {
+        "id": "salvage_gain",
+        "file": "scripts/common/salvage_gain.asm"
+      },
+      {
+        "id": "experience",
+        "file": "scripts/common/experience.asm"
+      },
+      {
+        "id": "skill_points",
+        "file": "scripts/common/skill_points.asm"
+      },
+      {
+        "id": "jump",
+        "file": "scripts/common/jump.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_infinite_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "one_hit_kills",
+      "name": "One Hit Kills",
+      "control": "toggle",
+      "requires": [
+        "combat"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_one_hit_kills.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_ammo",
+      "name": "Infinite Ammo / Arrows",
+      "control": "toggle",
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_infinite_ammo.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_reload",
+      "name": "No Reload",
+      "control": "toggle",
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "signature",
+          "module": "TombRaider.exe",
+          "pattern": "74 ?? FF ?? ?? ?? 00 00 8B ?? 10 85 ?? 74 ?? 0F B7"
+        },
+        "expected": "74",
+        "enabled": "EB"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "action": {
+        "type": "auto_assembler",
+        "file": "scripts/super_accuracy.asm"
+      }
+    },
+    {
+      "id": "max_exp_gain",
+      "name": "Max Exp On Next Exp Gain",
+      "control": "action",
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_max_exp_gain.lua"
+        }
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "experience"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_exp_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_salvage",
+      "name": "Edit Salvage (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 32767,
+      "requires": [
+        "items"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_salvage_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "salvage_multiplier",
+      "name": "Salvage Multiplier (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "salvage_gain"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_salvage_multiplier.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_skill_points",
+      "name": "Edit Skill Points (0 = off)",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "skill_points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_skill_point_amount.lua"
+        }
+      }
+    },
+    {
+      "id": "jump_height",
+      "name": "Jump Height (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "jump"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/tr_jump_multiplier.lua"
+        }
+      }
+    }
+  ]
+}
