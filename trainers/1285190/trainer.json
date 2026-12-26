@@ -1,0 +1,812 @@
+{
+  "formatVersion": 1,
+  "game": {
+    "steamAppId": 1285190,
+    "name": "Borderlands 4",
+    "process": "Borderlands4.exe"
+  },
+  "trainer": {
+    "id": "borderlands_4_port",
+    "name": "Borderlands 4",
+    "version": "0.1.0",
+    "author": "DeckForge"
+  },
+  "scripts": {
+    "bootstrap": [
+      {
+        "id": "player_pointer",
+        "file": "scripts/common/player_pointer.asm"
+      },
+      {
+        "id": "defense_runtime",
+        "file": "scripts/common/defense_runtime.asm"
+      },
+      {
+        "id": "health_runtime",
+        "file": "scripts/common/health_runtime.asm"
+      },
+      {
+        "id": "shield_runtime",
+        "file": "scripts/common/shield_runtime.asm"
+      },
+      {
+        "id": "instant_reload_runtime",
+        "file": "scripts/common/instant_reload_runtime.asm"
+      },
+      {
+        "id": "accuracy_runtime",
+        "file": "scripts/common/accuracy_runtime.asm"
+      },
+      {
+        "id": "recoil_runtime",
+        "file": "scripts/common/recoil_runtime.asm"
+      },
+      {
+        "id": "sway_runtime",
+        "file": "scripts/common/sway_runtime.asm"
+      },
+      {
+        "id": "currency_change_runtime",
+        "file": "scripts/common/currency_change_runtime.asm"
+      },
+      {
+        "id": "currency_edit_runtime",
+        "file": "scripts/common/currency_edit_runtime.asm"
+      },
+      {
+        "id": "waypoint_runtime",
+        "file": "scripts/common/waypoint_runtime.asm"
+      },
+      {
+        "id": "experience_runtime",
+        "file": "scripts/common/experience_runtime.asm"
+      },
+      {
+        "id": "skill_points_runtime",
+        "file": "scripts/common/skill_points_runtime.asm"
+      },
+      {
+        "id": "movement_speed_runtime",
+        "file": "scripts/common/movement_speed_runtime.asm"
+      },
+      {
+        "id": "player_location_runtime",
+        "file": "scripts/common/player_location_runtime.asm"
+      },
+      {
+        "id": "jump_height_runtime",
+        "file": "scripts/common/jump_height_runtime.asm"
+      },
+      {
+        "id": "infinite_jumps_runtime",
+        "file": "scripts/common/infinite_jumps_runtime.asm"
+      },
+      {
+        "id": "gravity_runtime",
+        "file": "scripts/common/gravity_runtime.asm"
+      },
+      {
+        "id": "fov_runtime",
+        "file": "scripts/common/fov_runtime.asm"
+      },
+      {
+        "id": "glide_runtime",
+        "file": "scripts/common/glide_runtime.asm"
+      },
+      {
+        "id": "skill_timer_runtime",
+        "file": "scripts/common/skill_timer_runtime.asm"
+      },
+      {
+        "id": "grenade_runtime",
+        "file": "scripts/common/grenade_runtime.asm"
+      },
+      {
+        "id": "drop_rate_runtime",
+        "file": "scripts/common/drop_rate_runtime.asm"
+      },
+      {
+        "id": "drop_rarity_runtime",
+        "file": "scripts/common/drop_rarity_runtime.asm"
+      },
+      {
+        "id": "vending_machine_runtime",
+        "file": "scripts/common/vending_machine_runtime.asm"
+      },
+      {
+        "id": "daytime_runtime",
+        "file": "scripts/common/daytime_runtime.asm"
+      },
+      {
+        "id": "keep_skill_points",
+        "file": "scripts/common/keep_skill_points.asm"
+      }
+    ]
+  },
+  "cheats": [
+    {
+      "id": "god_mode",
+      "name": "God Mode / Ignore Hits",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "defense_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_godmode.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_health",
+      "name": "Infinite Health",
+      "control": "toggle",
+      "requires": [
+        "health_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_health.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_shield",
+      "name": "Infinite Shield",
+      "control": "toggle",
+      "requires": [
+        "shield_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_shield.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "instant_reload",
+      "name": "Instant Reload",
+      "control": "toggle",
+      "requires": [
+        "instant_reload_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_instant_reload.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "super_accuracy",
+      "name": "Super Accuracy",
+      "control": "toggle",
+      "requires": [
+        "accuracy_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_super_accuracy.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "no_recoil",
+      "name": "No Recoil",
+      "control": "toggle",
+      "requires": [
+        "recoil_runtime",
+        "sway_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_recoil.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "defense_multiplier",
+      "name": "Defense Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "player_pointer",
+        "defense_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_defmul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_money",
+      "name": "Edit Money (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 2000000000,
+      "requires": [
+        "currency_change_runtime",
+        "currency_edit_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int64",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_cash.lua"
+        }
+      }
+    },
+    {
+      "id": "money_multiplier",
+      "name": "Money Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "currency_change_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_cashmul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_eridium",
+      "name": "Edit Eridium (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 2000000000,
+      "requires": [
+        "currency_change_runtime",
+        "currency_edit_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int64",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_eridium.lua"
+        }
+      }
+    },
+    {
+      "id": "eridium_multiplier",
+      "name": "Eridium Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "currency_change_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_eridiummul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_sdu_tokens",
+      "name": "Edit SDU Tokens (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 9999,
+      "requires": [
+        "skill_points_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_sdutokens.lua"
+        }
+      }
+    },
+    {
+      "id": "instant_vending_refresh",
+      "name": "Instant Vending Machine Refresh",
+      "control": "toggle",
+      "requires": [
+        "vending_machine_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_vendingmachine_refresh.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "save_location",
+      "name": "Save Location",
+      "control": "action",
+      "requires": [
+        "player_pointer",
+        "waypoint_runtime",
+        "player_location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_save_location.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "control": "action",
+      "requires": [
+        "player_pointer",
+        "waypoint_runtime",
+        "player_location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_teleport.lua"
+        }
+      }
+    },
+    {
+      "id": "teleport_to_waypoint",
+      "name": "Teleport To Waypoint",
+      "control": "action",
+      "requires": [
+        "player_pointer",
+        "waypoint_runtime",
+        "player_location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "uint32",
+        "value": 1,
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_teleport_waypoint.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_glide_duration",
+      "name": "Infinite Glide Duration",
+      "control": "toggle",
+      "requires": [
+        "glide_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_glide_duration.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "infinite_skill_duration",
+      "name": "Infinite Skill Duration",
+      "control": "toggle",
+      "requires": [
+        "skill_timer_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_skill_duration.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "instant_skill_cooldown",
+      "name": "Instant Skill Cooldown",
+      "control": "toggle",
+      "requires": [
+        "skill_timer_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_skill_cooldown.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "instant_grenade_cooldown",
+      "name": "Instant Grenade Cooldown",
+      "control": "toggle",
+      "requires": [
+        "grenade_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_grenade_cooldown.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "full_drop_rate",
+      "name": "100% Drop Rate",
+      "control": "toggle",
+      "requires": [
+        "drop_rate_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_drop_rate.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "max_legendary_drop_rate",
+      "name": "Max Legendary Drop Rate",
+      "control": "toggle",
+      "requires": [
+        "drop_rarity_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_drop_rarity.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "freeze_daytime",
+      "name": "Freeze Daytime",
+      "control": "toggle",
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_daytime.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "time_pass_speed",
+      "name": "Time Pass Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 100,
+      "requires": [
+        "daytime_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_timespeed.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_exp",
+      "name": "Infinite Exp",
+      "control": "toggle",
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_exp.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "exp_multiplier",
+      "name": "Exp Multiplier (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 1000,
+      "requires": [
+        "experience_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_expmul.lua"
+        }
+      }
+    },
+    {
+      "id": "edit_skill_points",
+      "name": "Edit Skill Points (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 999,
+      "requires": [
+        "skill_points_runtime",
+        "keep_skill_points"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "int32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_skillpoints.lua"
+        }
+      }
+    },
+    {
+      "id": "set_max_health",
+      "name": "Max Health (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 100000000,
+      "requires": [
+        "health_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_max_health.lua"
+        }
+      }
+    },
+    {
+      "id": "set_max_shield",
+      "name": "Max Shield (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 100000000,
+      "requires": [
+        "shield_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_max_shield.lua"
+        }
+      }
+    },
+    {
+      "id": "set_movement_speed",
+      "name": "Movement Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "movement_speed_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_movespeed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_player_speed",
+      "name": "Player Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "waypoint_runtime",
+        "player_location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_playerspeed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_ai_speed",
+      "name": "AI Speed (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "waypoint_runtime",
+        "player_location_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_aispeed.lua"
+        }
+      }
+    },
+    {
+      "id": "set_jump_height",
+      "name": "Jump Height (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "player_pointer",
+        "jump_height_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_jumpheight.lua"
+        }
+      }
+    },
+    {
+      "id": "infinite_jumps",
+      "name": "Infinite Jumps",
+      "control": "toggle",
+      "requires": [
+        "player_pointer",
+        "infinite_jumps_runtime"
+      ],
+      "action": {
+        "type": "patch",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_infjumps.lua"
+        },
+        "expected": "00 00 00 00",
+        "enabled": "01 00 00 00"
+      }
+    },
+    {
+      "id": "set_gravity",
+      "name": "Gravity (0 off / 1 normal)",
+      "control": "number",
+      "min": 0,
+      "max": 10,
+      "requires": [
+        "gravity_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_gravity.lua"
+        }
+      }
+    },
+    {
+      "id": "set_fov",
+      "name": "FOV (0 off)",
+      "control": "number",
+      "min": 0,
+      "max": 170,
+      "requires": [
+        "fov_runtime"
+      ],
+      "action": {
+        "type": "value",
+        "valueType": "float32",
+        "resolver": {
+          "type": "script",
+          "language": "lua",
+          "file": "scripts/resolvers/bl4_fov.lua"
+        }
+      }
+    }
+  ]
+}
