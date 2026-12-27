@@ -1,0 +1,35 @@
+name: Trainer request
+description: Ask for a trainer for a game that is not in the store yet.
+title: "[Game name] Trainer request"
+labels: ["trainer-request"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+    validations:
+      required: true
+  - type: input
+    id: app_id
+    attributes:
+      label: Steam AppID
+      description: The number in the game's store link.
+    validations:
+      required: true
+  - type: textarea
+    id: cheats
+    attributes:
+      label: Cheats you want
+      description: For example infinite health, infinite ammo, or more currency.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Existing table or trainer
+      description: A link to a Cheat Engine table or other trainer for this game, if you know of one. Check that its author allows it to be shared.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Game version, whether it has anti-cheat, and anything else that helps.

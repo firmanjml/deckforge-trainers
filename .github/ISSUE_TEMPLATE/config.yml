@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: DeckForge problems that are not about one trainer
+    url: https://github.com/firmanjml/deckforge/issues
+    about: Report a problem with the plugin itself, such as the store or a crash, in the DeckForge repository.

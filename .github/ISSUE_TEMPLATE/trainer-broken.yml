@@ -1,0 +1,83 @@
+name: Trainer not working
+description: A trainer from the DeckForge store does not work, or one of its cheats fails.
+title: "[Game name] Trainer not working"
+labels: ["broken-trainer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The more of these fields you fill in, the faster the trainer can be fixed.
+        Test in a single-player or offline game, and check that the game has not updated since the trainer was written.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: Hollow Knight Silksong
+    validations:
+      required: true
+  - type: input
+    id: app_id
+    attributes:
+      label: Steam AppID
+      description: The number in the game's store link, and the folder name of the trainer in `trainers/`.
+      placeholder: "1030300"
+    validations:
+      required: true
+  - type: input
+    id: trainer_version
+    attributes:
+      label: Trainer version
+      description: Shown next to the trainer in the DeckForge store.
+  - type: input
+    id: game_build
+    attributes:
+      label: Game version or build
+      description: In Steam, open the game's properties and go to Updates, or check the build ID.
+  - type: input
+    id: deckforge_version
+    attributes:
+      label: DeckForge version
+      description: Shown in the Decky plugin list.
+  - type: input
+    id: steamos
+    attributes:
+      label: SteamOS version
+      description: "Settings > System."
+  - type: input
+    id: proton
+    attributes:
+      label: Proton version
+      description: In the game's properties, under Compatibility.
+      placeholder: Proton 9.0 (Beta)
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What goes wrong?
+      options:
+        - A cheat shows an error when I turn it on
+        - A cheat turns on but has no effect
+        - A cheat turns off but the game keeps the change
+        - The game crashes or freezes
+        - DeckForge does not find the game
+        - The trainer does not install or load
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: cheat
+    attributes:
+      label: Cheat
+      description: The names of the cheats that fail.
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      description: The text of the message DeckForge shows, if any.
+      render: text
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you did before it failed, such as which save or screen you were on, and whether it worked before.
+    validations:
+      required: true
