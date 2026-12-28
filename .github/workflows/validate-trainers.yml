@@ -1,0 +1,85 @@
+name: Validate trainers
+
+on:
+  # Run trusted policy from the base branch, even if a PR changes CI files.
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trainers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate trainer submission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DECKFORGE_SOURCE_DIR: ${{ github.workspace }}/engine
+      CARGO_TARGET_DIR: ${{ runner.temp }}/trainer-syntax-target
+      SYNTAX_CHECKER: ${{ runner.temp }}/trainer-syntax-target/debug/trainer-syntax
+    steps:
+      - name: Check out trusted validation policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: policy
+          persist-credentials: false
+
+      - name: Check out submitted data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: submission
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+          # Required by checkout v7 for fork PRs under pull_request_target.
+          # This checkout is parsed as data only; its code/config is never run.
+          allow-unsafe-pr-checkout: true
+
+      - name: Check out pinned DeckForge parser
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: firmanjml/deckforge
+          ref: 4b1b6649e19918c4518d170766fedcc97fc809b2
+          path: engine
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.13'
+
+      - name: Install trusted schema validator
+        run: python -I -m pip install --disable-pip-version-check -r policy/.github/requirements.txt
+
+      - name: Build trusted ASM and Lua syntax checker
+        run: cargo build --locked --manifest-path policy/.github/syntax-checker/Cargo.toml
+
+      - name: Test validation policy
+        run: python -I -m unittest discover -s policy/.github/scripts -p 'test_*.py'
+
+      - name: Validate submission
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" ]]; then
+            git -C submission fetch --no-tags origin "$BASE_SHA"
+            args+=(--base "$BASE_SHA")
+          fi
+          python -I policy/.github/scripts/validate_trainers.py \
+            --repo submission \
+            --head "$HEAD_SHA" \
+            --schema policy/.github/trainer.schema.json \
+            --syntax-checker "$SYNTAX_CHECKER" \
+            "${args[@]}"
